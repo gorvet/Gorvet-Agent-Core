@@ -1,0 +1,11 @@
+{
+  "timestamp": "2026-10-14T19:42:42.305Z",
+  "filesChecked": 77,
+  "leaks": [],
+  "hashes": {
+    "src/providers/chatgpt.js": "591295a927d9afb396423ade9b5ef161e80f08ab6c1cb132b33834aa318ad684",
+    "test/providers.test.js": "c2ddcfadfef9bfab37d8beb066debe6cd1aa639aeba2190e4284a4855d21a8f7",
+    "src/tools/text-files.js": "b302cf1dedc49357769d78ead09992598753a5ad6f4c6c94b5bd5bb23d012232",
+    "test/text-files.test.js": "86452c1cb7eda2f41c6e579da0b24a3328df101d773d3cc4e92ad2f8cd633f72"
+  }
+}

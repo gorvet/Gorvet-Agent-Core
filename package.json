@@ -14,11 +14,19 @@
     "test": "node --test test/*.test.js",
     "check": "node scripts/check.js",
     "example": "node --env-file-if-exists=.env examples/text-agent.js",
-    "demo": "node examples/text-agent.js --demo"
+    "demo": "node examples/text-agent.js --demo",
+    "chatgpt:login": "node --env-file-if-exists=.env examples/chatgpt-auth.js login",
+    "chatgpt:status": "node --env-file-if-exists=.env examples/chatgpt-auth.js status",
+    "chatgpt:models": "node --env-file-if-exists=.env examples/chatgpt-auth.js models",
+    "chatgpt:logout": "node --env-file-if-exists=.env examples/chatgpt-auth.js logout",
+    "gemini:models": "node --env-file-if-exists=.env examples/gemini-models.js",
+    "orchestrator:demo": "node examples/orchestrated-files.js --demo",
+    "orchestrator:example": "node --env-file-if-exists=.env examples/orchestrated-files.js"
   },
   "dependencies": {
     "@google/genai": "2.29.1",
     "@openai/agents": "0.20.0",
+    "jose": "6.2.12",
     "zod": "4.6.7"
   }
 }

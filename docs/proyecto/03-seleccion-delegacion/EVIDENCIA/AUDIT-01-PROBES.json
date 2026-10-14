@@ -1,0 +1,24 @@
+{
+  "timestamp": "2026-10-14T20:03:53.782Z",
+  "checks": [
+    {
+      "id": "agent-explicit-selection",
+      "expected": "fixed",
+      "direct": "fixed",
+      "observed": "basic",
+      "passed": false
+    },
+    {
+      "id": "task-explicit-control",
+      "expected": "fixed",
+      "passed": true,
+      "observed": "fixed"
+    }
+  ],
+  "calls": [
+    "fixed",
+    "basic",
+    "fixed"
+  ],
+  "node": "v24.19.0"
+}

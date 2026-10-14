@@ -1,0 +1,20 @@
+{
+  "timestamp": "2026-10-14T19:35:49.325Z",
+  "results": [
+    {
+      "probe": "usage-before-terminal",
+      "expectedTotalTokens": 7,
+      "actualTotalTokens": null,
+      "passes": false
+    },
+    {
+      "probe": "stream-error-redaction",
+      "syntheticValueVisibleInResult": true,
+      "passes": false
+    },
+    {
+      "probe": "completed-control",
+      "passes": true
+    }
+  ]
+}

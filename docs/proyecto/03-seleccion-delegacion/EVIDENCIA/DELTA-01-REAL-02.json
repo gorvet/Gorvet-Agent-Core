@@ -1,0 +1,181 @@
+{
+  "demo": false,
+  "verified": false,
+  "overlapped": false,
+  "artifacts": [
+    {
+      "id": "a",
+      "name": "a-c47684ec-d427-4cd8-aaf8-5b18d6b8a9de.txt",
+      "text": "Primer trabajo independiente.",
+      "matches": false
+    },
+    {
+      "id": "b",
+      "name": "b-c47684ec-d427-4cd8-aaf8-5b18d6b8a9de.txt",
+      "text": "Segundo trabajo independiente.",
+      "matches": false
+    }
+  ],
+  "executionId": "7db94530-4ed7-4e9f-8ff7-05869109b5c7",
+  "status": "failed",
+  "error": {
+    "code": "INVALID_PLAN",
+    "message": "No se pudo completar la ejecución. Consulta los eventos y resultados parciales."
+  },
+  "tasks": [],
+  "questions": [],
+  "attempts": 1,
+  "usage": {
+    "requests": 1,
+    "inputTokens": 492,
+    "outputTokens": 343,
+    "totalTokens": 835,
+    "unreportedAttempts": 0,
+    "calls": [
+      {
+        "source": "chatgpt",
+        "inputTokens": 492,
+        "outputTokens": 343,
+        "totalTokens": 835
+      }
+    ]
+  },
+  "results": [
+    {
+      "taskId": "824f1803-9999-4d1f-90c3-60fa44c5f29d",
+      "status": "completed",
+      "output": "{\"mode\":\"parallel\",\"reason\":\"Los dos trabajos de creación de archivos son explícitamente independientes y se pueden realizar en paralelo; después se reúnen literalmente ambos textos.\",\"tasks\":[{\"id\":\"crear-a\",\"agent\":\"a\",\"input\":\"Usa create_text_file una sola vez para crear a-c47684ec-d427-4cd8-aaf8-5b18d6b8a9de.txt con el texto exacto: Primer trabajo independiente. Devuelve solo ese contenido exacto.\",\"rigor\":\"simple\",\"dependsOn\":[],\"criteria\":[\"Crear únicamente el archivo indicado con el texto exacto solicitado.\",\"Devolver el contenido exacto, sin añadir texto.\"]},{\"id\":\"crear-b\",\"agent\":\"b\",\"input\":\"Usa create_text_file una sola vez para crear b-c47684ec-d427-4cd8-aaf8-5b18d6b8a9de.txt con el texto exacto: Segundo trabajo independiente. Devuelve solo ese contenido exacto.\",\"rigor\":\"simple\",\"dependsOn\":[],\"criteria\":[\"Crear únicamente el archivo indicado con el texto exacto solicitado.\",\"Devolver el contenido exacto, sin añadir texto.\"]},{\"id\":\"reunir-textos\",\"agent\":\"a\",\"input\":\"Cuando hayan terminado crear-a y crear-b, reúne sus resultados en una síntesis que conserve literalmente ambos textos: Primer trabajo independiente. y Segundo trabajo independiente. No crees archivos ni ejecutes herramientas; devuelve solo la síntesis.\",\"rigor\":\"simple\",\"dependsOn\":[\"crear-a\",\"crear-b\"],\"criteria\":[\"La síntesis contiene literalmente ambos textos recibidos.\",\"No altera ni omite ninguno de los dos textos.\"]}]}",
+      "usage": {
+        "requests": 1,
+        "inputTokens": 492,
+        "outputTokens": 343,
+        "totalTokens": 835,
+        "calls": [
+          {
+            "source": "chatgpt",
+            "inputTokens": 492,
+            "outputTokens": 343,
+            "totalTokens": 835
+          }
+        ]
+      },
+      "actions": [
+        {
+          "timestamp": "2026-10-14T20:29:22.654Z",
+          "type": "task.start",
+          "taskId": "824f1803-9999-4d1f-90c3-60fa44c5f29d",
+          "executionId": "7db94530-4ed7-4e9f-8ff7-05869109b5c7",
+          "parentTaskId": "ff27e80d-255c-4630-b462-09e09dbddb2c",
+          "agent": "Coordinador",
+          "provider": "chatgpt",
+          "model": "gpt-6-luna"
+        },
+        {
+          "timestamp": "2026-10-14T20:29:22.803Z",
+          "type": "model.start",
+          "taskId": "824f1803-9999-4d1f-90c3-60fa44c5f29d",
+          "executionId": "7db94530-4ed7-4e9f-8ff7-05869109b5c7",
+          "parentTaskId": "ff27e80d-255c-4630-b462-09e09dbddb2c",
+          "agent": "Coordinador",
+          "provider": "chatgpt",
+          "model": "gpt-6-luna"
+        },
+        {
+          "timestamp": "2026-10-14T20:29:22.843Z",
+          "type": "model.attempt",
+          "taskId": "824f1803-9999-4d1f-90c3-60fa44c5f29d",
+          "executionId": "7db94530-4ed7-4e9f-8ff7-05869109b5c7",
+          "parentTaskId": "ff27e80d-255c-4630-b462-09e09dbddb2c",
+          "agent": "Coordinador",
+          "provider": "chatgpt",
+          "model": "gpt-6-luna",
+          "attempt": 1
+        },
+        {
+          "timestamp": "2026-10-14T20:29:45.621Z",
+          "type": "model.end",
+          "taskId": "824f1803-9999-4d1f-90c3-60fa44c5f29d",
+          "executionId": "7db94530-4ed7-4e9f-8ff7-05869109b5c7",
+          "parentTaskId": "ff27e80d-255c-4630-b462-09e09dbddb2c",
+          "agent": "Coordinador",
+          "provider": "chatgpt",
+          "model": "gpt-6-luna",
+          "durationMs": 22817.8505,
+          "usage": {
+            "source": "chatgpt",
+            "inputTokens": 492,
+            "outputTokens": 343,
+            "totalTokens": 835
+          }
+        },
+        {
+          "timestamp": "2026-10-14T20:29:45.637Z",
+          "type": "task.end",
+          "taskId": "824f1803-9999-4d1f-90c3-60fa44c5f29d",
+          "executionId": "7db94530-4ed7-4e9f-8ff7-05869109b5c7",
+          "parentTaskId": "ff27e80d-255c-4630-b462-09e09dbddb2c",
+          "agent": "Coordinador",
+          "provider": "chatgpt",
+          "model": "gpt-6-luna",
+          "durationMs": 22982.4386,
+          "result": "{\"mode\":\"parallel\",\"reason\":\"Los dos trabajos de creación de archivos son explícitamente independientes y se pueden realizar en paralelo; después se reúnen literalmente ambos textos.\",\"tasks\":[{\"id\":\"crear-a\",\"agent\":\"a\",\"input\":\"Usa create_text_file una sola vez para crear a-c47684ec-d427-4cd8-aaf8-5b18d6b8a9de.txt con el texto exacto: Primer trabajo independiente. Devuelve solo ese contenido exacto.\",\"rigor\":\"simple\",\"dependsOn\":[],\"criteria\":[\"Crear únicamente el archivo indicado con el texto exacto solicitado.\",\"Devolver el contenido exacto, sin añadir texto.\"]},{\"id\":\"crear-b\",\"agent\":\"b\",\"input\":\"Usa create_text_file una sola vez para crear b-c47684ec-d427-4cd8-aaf8-5b18d6b8a9de.txt con el texto exacto: Segundo trabajo independiente. Devuelve solo ese contenido exacto.\",\"rigor\":\"simple\",\"dependsOn\":[],\"criteria\":[\"Crear únicamente el archivo indicado con el texto exacto solicitado.\",\"Devolver el contenido exacto, sin añadir texto.\"]},{\"id\":\"reunir-textos\",\"agent\":\"a\",\"input\":\"Cuando hayan terminado crear-a y crear-b, reúne sus resultados en una síntesis que conserve literalmente ambos textos: Primer trabajo independiente. y Segundo trabajo independiente. No crees archivos ni ejecutes herramientas; devuelve solo la síntesis.\",\"rigor\":\"simple\",\"dependsOn\":[\"crear-a\",\"crear-b\"],\"criteria\":[\"La síntesis contiene literalmente ambos textos recibidos.\",\"No altera ni omite ninguno de los dos textos.\"]}]}",
+          "usage": {
+            "requests": 1,
+            "inputTokens": 492,
+            "outputTokens": 343,
+            "totalTokens": 835,
+            "calls": [
+              {
+                "source": "chatgpt",
+                "inputTokens": 492,
+                "outputTokens": 343,
+                "totalTokens": 835
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "timestamp": "2026-10-14T20:29:22.476Z",
+      "type": "execution.start",
+      "executionId": "7db94530-4ed7-4e9f-8ff7-05869109b5c7",
+      "parentTaskId": "ff27e80d-255c-4630-b462-09e09dbddb2c",
+      "maxCalls": 6,
+      "timeoutMs": null,
+      "maxConcurrency": 2,
+      "maxDepth": 1
+    },
+    {
+      "timestamp": "2026-10-14T20:29:45.645Z",
+      "type": "execution.error",
+      "executionId": "7db94530-4ed7-4e9f-8ff7-05869109b5c7",
+      "parentTaskId": "ff27e80d-255c-4630-b462-09e09dbddb2c",
+      "code": "INVALID_PLAN"
+    },
+    {
+      "timestamp": "2026-10-14T20:29:45.647Z",
+      "type": "execution.end",
+      "executionId": "7db94530-4ed7-4e9f-8ff7-05869109b5c7",
+      "parentTaskId": "ff27e80d-255c-4630-b462-09e09dbddb2c",
+      "attempts": 1,
+      "usage": {
+        "requests": 1,
+        "inputTokens": 492,
+        "outputTokens": 343,
+        "totalTokens": 835,
+        "unreportedAttempts": 0,
+        "calls": [
+          {
+            "source": "chatgpt",
+            "inputTokens": 492,
+            "outputTokens": 343,
+            "totalTokens": 835
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -4,36 +4,44 @@ import { Agent, Runner, tool } from '@openai/agents';
 import { z } from 'zod';
 import { validateConfig } from '../config/config.js';
 import { createGeminiProvider } from '../providers/gemini.js';
+import { createProviderRegistry } from '../providers/registry.js';
 import { createTextFileStore } from '../tools/text-files.js';
 import { createEventSink } from '../observability/events.js';
+import { createSemaphore, retryPause } from './execution.js';
+import { modelPolicy, sameModel } from '../routing/policy.js';
 
-function sumUsage(calls) {
-  const total = (key) => calls.length && calls.every((call) => Number.isFinite(call[key])) ? calls.reduce((sum, call) => sum + call[key], 0) : null;
-  return { requests: calls.length, inputTokens: total('inputTokens'), outputTokens: total('outputTokens'), totalTokens: total('totalTokens'), calls };
+function sumUsage(calls, unreportedAttempts = 0) {
+  const total = (key) => !unreportedAttempts && calls.length && calls.every((call) => Number.isFinite(call[key])) ? calls.reduce((sum, call) => sum + call[key], 0) : null;
+  return { requests: calls.length, inputTokens: total('inputTokens'), outputTokens: total('outputTokens'), totalTokens: total('totalTokens'), ...(unreportedAttempts ? { unreportedAttempts } : {}), calls };
 }
 
 /** @param {import('../config/config.js').CoreConfig} inputConfig */
 export async function createCore(inputConfig) {
   const config = validateConfig(inputConfig);
+  const registry = createProviderRegistry(config.providers ?? {
+    gemini: { enabled: true, adapter: config.modelProvider ?? createGeminiProvider({ apiKey: config.apiKey }), models: { [config.model]: { text: true, tools: true } } },
+  }, config.providers ? config.defaultModel : { provider: 'gemini', model: config.model });
   const files = await createTextFileStore({ root: config.filesRoot });
   const sink = createEventSink({ logPath: config.logPath, onEvent: config.onEvent, secrets: [...config.secrets, config.apiKey] });
   const storage = new AsyncLocalStorage();
   const agents = new WeakMap();
   const active = new Map();
+  const fileLocks = new Map();
   let closed = false;
-  const provider = config.modelProvider ?? createGeminiProvider({ apiKey: config.apiKey });
 
   async function emit(type, data = {}) {
     const session = storage.getStore();
-    const event = sink.clean({ timestamp: new Date().toISOString(), type, taskId: session?.id, agent: session?.agent, model: config.model, ...data });
+    const event = sink.clean({ timestamp: new Date().toISOString(), type, taskId: session?.id, executionId: session?.execution?.id, parentTaskId: session?.parentTaskId, agent: session?.agent, provider: session?.selection.provider, model: session?.selection.model, ...data });
     session?.events.push(event);
     await sink.emit(event);
+    return event;
   }
 
   const observedProvider = {
     async getModel(name) {
-      if (name !== config.model) throw new Error('Modelo fuera de la configuración de esta instancia.');
-      const model = await provider.getModel(name);
+      const { selection } = storage.getStore();
+      if (name !== selection.model) throw new Error('Modelo fuera de la configuración de esta tarea.');
+      const model = await selection.adapter.getModel(name);
       return {
         async getResponse(request) {
           const session = storage.getStore();
@@ -41,8 +49,29 @@ export async function createCore(inputConfig) {
           const start = performance.now();
           await emit('model.start');
           let usageRecorded = false;
+          const policy = session.execution?.retry;
+          const retries = { http: 0, stream: 0 };
+          async function invoke() {
+            while (true) {
+              session.signal.throwIfAborted();
+              const attempt = session.execution?.reserve();
+              if (session.execution) await emit('model.attempt', { attempt });
+              try {
+                return await model.getResponse({ ...request, signal: request.signal ? AbortSignal.any([session.signal, request.signal]) : session.signal, ...(policy ? { gorvetTransport: policy } : {}) });
+              } catch (error) {
+                if (error?.gorvetUsage) { session.usage.push(error.gorvetUsage); usageRecorded = true; }
+                else if (session.execution) session.unreportedAttempts++;
+                const kind = ['PROVIDER_NETWORK_ERROR', 'REQUEST_TIMEOUT'].includes(error?.code) ? 'http' : ['STREAM_INTERRUPTED', 'STREAM_IDLE_TIMEOUT'].includes(error?.code) ? 'stream' : undefined;
+                if (!policy || !kind || session.signal.aborted || retries[kind] >= policy[kind]) throw error;
+                retries[kind]++;
+                await emit('model.retry', { kind, retry: retries[kind], error, usage: error.gorvetUsage });
+                await retryPause(policy, retries[kind], session.signal);
+                usageRecorded = false;
+              }
+            }
+          }
           try {
-            const response = await model.getResponse({ ...request, signal: request.signal ? AbortSignal.any([session.signal, request.signal]) : session.signal });
+            const response = await invoke();
             const usage = response.providerData?.gorvetUsage ?? { source: 'unreported', inputTokens: null, outputTokens: null, totalTokens: null };
             session.usage.push(usage);
             usageRecorded = true;
@@ -71,6 +100,11 @@ export async function createCore(inputConfig) {
       async execute(args) {
         const session = storage.getStore();
         session.signal.throwIfAborted();
+        const resource = args.name.replaceAll('\\', '/').toLowerCase();
+        let lock = fileLocks.get(resource);
+        if (!lock) { lock = { semaphore: createSemaphore(1), users: 0 }; fileLocks.set(resource, lock); }
+        lock.users++;
+        try { return await lock.semaphore.run(async () => {
         const actionId = randomUUID();
         await emit('tool.start', { actionId, tool: name, arguments: args });
         try {
@@ -81,6 +115,8 @@ export async function createCore(inputConfig) {
           await emit('tool.error', { actionId, tool: name, error });
           throw error;
         }
+        }, session.signal); }
+        finally { if (--lock.users === 0) fileLocks.delete(resource); }
       },
     });
   }
@@ -90,27 +126,47 @@ export async function createCore(inputConfig) {
   ]);
 
   return Object.freeze({
-    createAgent({ name, instructions, tools = [] }) {
+    listProviders: registry.list,
+    describeAgent(handle) {
+      const definition = agents.get(handle);
+      if (!definition) throw new Error('El agente no pertenece a esta instancia.');
+      return structuredClone({ name: definition.name, instructions: definition.instructions, tools: definition.tools, candidates: definition.candidates, ...(definition.explicitSelection ? { selection: definition.selection } : {}) });
+    },
+    async record(type, data) { return emit(type, data); },
+    createAgent({ name, instructions, tools = [], selection, modelSettings = {}, candidates }) {
       if (closed) throw new Error('El núcleo está cerrado.');
       if (typeof name !== 'string' || !name.trim() || typeof instructions !== 'string' || !instructions.trim()) throw new Error('El agente necesita nombre e instrucciones.');
       if (!Array.isArray(tools) || new Set(tools).size !== tools.length || tools.some((value) => !toolMap.has(value))) throw new Error('La lista de herramientas no es válida.');
-      const sdkAgent = new Agent({ name, instructions, model: config.model, tools: tools.map((value) => toolMap.get(value)), modelSettings: { retry: { maxRetries: 0 } } });
+      if (modelSettings?.retry && (modelSettings.retry.maxRetries || modelSettings.retry.policy)) throw new Error('Los reintentos automáticos no están habilitados.');
+      const resolved = registry.resolve(selection ?? candidates?.[0], { tools: tools.length > 0 });
+      const available = registry.list().filter((item) => item.enabled).flatMap((item) => item.models.filter((model) => model.text && (!tools.length || model.tools)).map((model) => ({ provider: item.provider, model: model.model, rigor: ['simple', 'medium', 'high'], economy: 'unknown' })));
+      const permitted = modelPolicy(candidates ?? available, resolved, registry.resolve, tools.length > 0);
+      if (selection && !permitted.some((item) => sameModel(item, selection))) throw new Error('La selección inicial no pertenece a los candidatos del agente.');
+      const initial = candidates && !selection ? permitted[0] : resolved;
+      const definition = { name, instructions, tools: [...tools], candidates: permitted, selection: { provider: initial.provider, model: initial.model }, explicitSelection: selection !== undefined, modelSettings: structuredClone(modelSettings) };
       const handle = Object.freeze({ name });
-      agents.set(handle, sdkAgent);
+      agents.set(handle, definition);
       return handle;
     },
-    async runTask(agent, { input, signal } = {}) {
+    async runTask(agent, { input, signal, selection, execution, parentTaskId, tools: taskTools, timeoutMs = config.timeoutMs } = {}) {
       if (closed) throw new Error('El núcleo está cerrado.');
-      const sdkAgent = agents.get(agent);
-      if (!sdkAgent) throw new Error('El agente no pertenece a esta instancia.');
+      const definition = agents.get(agent);
+      if (!definition) throw new Error('El agente no pertenece a esta instancia.');
+      const resolved = registry.resolve(selection ?? definition.selection, { tools: definition.tools.length > 0 });
+      if (!definition.candidates.some((item) => sameModel(item, resolved))) throw new Error('El modelo no está permitido para este agente.');
+      const effectiveTools = taskTools ?? definition.tools;
+      if (!Array.isArray(effectiveTools) || effectiveTools.some((item) => !definition.tools.includes(item)) || new Set(effectiveTools).size !== effectiveTools.length) throw new Error('Una tarea no puede ampliar las herramientas de su agente.');
+      if (timeoutMs !== null && (!Number.isSafeInteger(timeoutMs) || timeoutMs < 1 || timeoutMs > 2147483647)) throw new Error('timeoutMs no es válido.');
+      const sdkAgent = new Agent({ name: definition.name, instructions: definition.instructions, model: resolved.model, tools: effectiveTools.map((value) => toolMap.get(value)), modelSettings: { ...definition.modelSettings, retry: { maxRetries: 0 } } });
       if (typeof input !== 'string' || !input.trim()) throw new Error('La tarea necesita instrucciones de texto.');
       const controller = new AbortController();
       const signals = [controller.signal];
       if (signal) signals.push(signal);
+      if (execution) signals.push(execution.signal);
       const combinedSignal = AbortSignal.any(signals);
-      const session = { id: randomUUID(), agent: agent.name, signal: combinedSignal, events: [], usage: [] };
-      const timer = setTimeout(() => controller.abort(new DOMException('La tarea superó el tiempo permitido.', 'TimeoutError')), config.timeoutMs);
-      const execution = storage.run(session, async () => {
+      const session = { id: randomUUID(), agent: agent.name, selection: resolved, execution, parentTaskId, signal: combinedSignal, events: [], usage: [], unreportedAttempts: 0 };
+      const timer = timeoutMs === null ? undefined : setTimeout(() => controller.abort(new DOMException('La tarea superó el tiempo permitido.', 'TimeoutError')), timeoutMs);
+      const executionPromise = storage.run(session, async () => {
         const start = performance.now();
         try {
           await emit('task.start');
@@ -122,11 +178,11 @@ export async function createCore(inputConfig) {
             if (combinedSignal.aborted) rejectAbort();
           });
           const result = await Promise.race([runner.run(sdkAgent, input, { maxTurns: config.maxTurns, signal: combinedSignal }), abort]);
-          const usage = sumUsage(session.usage);
+          const usage = sumUsage(session.usage, session.unreportedAttempts);
           await emit('task.end', { durationMs: performance.now() - start, result: result.finalOutput, usage });
           return { taskId: session.id, status: 'completed', output: result.finalOutput, usage, actions: session.events };
         } catch (error) {
-          const usage = sumUsage(session.usage);
+          const usage = sumUsage(session.usage, session.unreportedAttempts);
           await emit('task.error', { durationMs: performance.now() - start, error, usage });
           return { taskId: session.id, status: 'failed', error: sink.clean(error), usage, actions: session.events };
         } finally {
@@ -135,8 +191,8 @@ export async function createCore(inputConfig) {
           active.delete(session.id);
         }
       });
-      active.set(session.id, { controller, execution });
-      return execution;
+      active.set(session.id, { controller, execution: executionPromise });
+      return executionPromise;
     },
     async close() {
       if (closed) return;

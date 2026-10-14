@@ -1,0 +1,24 @@
+✔ selección por rigor/economía, elección explícita y rechazo de agente/modelo ajeno sin inferencia (106.201ms)
+✔ modelo fijado por agente prevalece en rutas directa/planificada; override por tarea y mejora requieren autorización (157.9895ms)
+✔ dos tareas independientes se solapan; concurrencia uno serializa; decisiones y relaciones trazables (77.3505ms)
+✔ dependencias encadenadas reciben solo sus resultados; fallo bloquea dependientes y conserva independientes (30.9938ms)
+✔ planes cíclicos, agentes desconocidos, profundidad y límites inválidos se rechazan antes de trabajadores (40.1777ms)
+✔ presupuesto compartido se reserva antes del transporte bajo carreras; plazo opcional y cancelación (62.8107ms)
+✔ reintentos técnicos con mismo modelo respetan máximos, presupuesto y uso; no reintentan cuota (311.1763ms)
+✔ reintentar una respuesta no repite la herramienta ya ejecutada; el historial se conserva (254.1091ms)
+✔ calidad insuficiente mejora una vez sin herramientas; modelo fijo conserva elección salvo permiso (306.4458ms)
+✔ evaluación ambigua consulta sin mejorar; límite cero/uno corta mejoras sin cambiar por errores técnicos (255.0955ms)
+✔ inactividad SSE corta lectura bloqueada y se reinicia con progreso (263.0612ms)
+✔ recursos de archivos en conflicto se serializan y una colisión no sobrescribe contenido (40.6474ms)
+✔ presupuesto agotado en paralelo no deja tareas desaparecidas ni excede transportes (23.0734ms)
+✔ consulta humana cancelable no mejora sin respuesta; aprobación permite una mejora (27.7904ms)
+✔ cancelación durante backoff detiene reintentos y métricas por intento se suman una sola vez (29.9248ms)
+✔ HTTP/SSE real local: reconexión e inactividad conservan petición y presupuesto entre adaptador y Runner (163.8693ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4307.3494

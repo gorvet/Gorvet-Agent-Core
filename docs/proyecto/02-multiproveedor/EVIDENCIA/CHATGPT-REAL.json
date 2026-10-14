@@ -1,0 +1,205 @@
+{
+  "mode": "chatgpt real",
+  "verified": true,
+  "file": "prueba-7f687066-cb99-45e6-84ae-35fb99076a53.txt",
+  "taskId": "ff541e0d-2028-4e38-bd4d-e978afd05612",
+  "status": "completed",
+  "output": "Gorvet puede crear y leer texto con herramientas autorizadas.",
+  "usage": {
+    "requests": 3,
+    "inputTokens": 954,
+    "outputTokens": 121,
+    "totalTokens": 1075,
+    "calls": [
+      {
+        "source": "chatgpt",
+        "inputTokens": 212,
+        "outputTokens": 60,
+        "totalTokens": 272
+      },
+      {
+        "source": "chatgpt",
+        "inputTokens": 318,
+        "outputTokens": 44,
+        "totalTokens": 362
+      },
+      {
+        "source": "chatgpt",
+        "inputTokens": 424,
+        "outputTokens": 17,
+        "totalTokens": 441
+      }
+    ]
+  },
+  "actions": [
+    {
+      "timestamp": "2026-10-14T18:47:41.945Z",
+      "type": "task.start",
+      "taskId": "ff541e0d-2028-4e38-bd4d-e978afd05612",
+      "agent": "Agente de texto",
+      "provider": "chatgpt",
+      "model": "gpt-6-luna"
+    },
+    {
+      "timestamp": "2026-10-14T18:47:41.982Z",
+      "type": "model.start",
+      "taskId": "ff541e0d-2028-4e38-bd4d-e978afd05612",
+      "agent": "Agente de texto",
+      "provider": "chatgpt",
+      "model": "gpt-6-luna"
+    },
+    {
+      "timestamp": "2026-10-14T18:47:49.939Z",
+      "type": "model.end",
+      "taskId": "ff541e0d-2028-4e38-bd4d-e978afd05612",
+      "agent": "Agente de texto",
+      "provider": "chatgpt",
+      "model": "gpt-6-luna",
+      "durationMs": 7956.2510999999995,
+      "usage": {
+        "source": "chatgpt",
+        "inputTokens": 212,
+        "outputTokens": 60,
+        "totalTokens": 272
+      }
+    },
+    {
+      "timestamp": "2026-10-14T18:47:49.964Z",
+      "type": "tool.start",
+      "taskId": "ff541e0d-2028-4e38-bd4d-e978afd05612",
+      "agent": "Agente de texto",
+      "provider": "chatgpt",
+      "model": "gpt-6-luna",
+      "actionId": "ef3dd720-0891-4384-884e-c72319101d2e",
+      "tool": "create_text_file",
+      "arguments": {
+        "name": "prueba-7f687066-cb99-45e6-84ae-35fb99076a53.txt",
+        "text": "Gorvet puede crear y leer texto con herramientas autorizadas."
+      }
+    },
+    {
+      "timestamp": "2026-10-14T18:47:49.997Z",
+      "type": "tool.end",
+      "taskId": "ff541e0d-2028-4e38-bd4d-e978afd05612",
+      "agent": "Agente de texto",
+      "provider": "chatgpt",
+      "model": "gpt-6-luna",
+      "actionId": "ef3dd720-0891-4384-884e-c72319101d2e",
+      "tool": "create_text_file",
+      "result": {
+        "name": "prueba-7f687066-cb99-45e6-84ae-35fb99076a53.txt",
+        "bytes": 61
+      }
+    },
+    {
+      "timestamp": "2026-10-14T18:47:50.005Z",
+      "type": "model.start",
+      "taskId": "ff541e0d-2028-4e38-bd4d-e978afd05612",
+      "agent": "Agente de texto",
+      "provider": "chatgpt",
+      "model": "gpt-6-luna"
+    },
+    {
+      "timestamp": "2026-10-14T18:47:55.038Z",
+      "type": "model.end",
+      "taskId": "ff541e0d-2028-4e38-bd4d-e978afd05612",
+      "agent": "Agente de texto",
+      "provider": "chatgpt",
+      "model": "gpt-6-luna",
+      "durationMs": 5032.7312,
+      "usage": {
+        "source": "chatgpt",
+        "inputTokens": 318,
+        "outputTokens": 44,
+        "totalTokens": 362
+      }
+    },
+    {
+      "timestamp": "2026-10-14T18:47:55.043Z",
+      "type": "tool.start",
+      "taskId": "ff541e0d-2028-4e38-bd4d-e978afd05612",
+      "agent": "Agente de texto",
+      "provider": "chatgpt",
+      "model": "gpt-6-luna",
+      "actionId": "8fd7c632-9c28-4138-a692-3dabd7be4631",
+      "tool": "read_text_file",
+      "arguments": {
+        "name": "prueba-7f687066-cb99-45e6-84ae-35fb99076a53.txt"
+      }
+    },
+    {
+      "timestamp": "2026-10-14T18:47:55.049Z",
+      "type": "tool.end",
+      "taskId": "ff541e0d-2028-4e38-bd4d-e978afd05612",
+      "agent": "Agente de texto",
+      "provider": "chatgpt",
+      "model": "gpt-6-luna",
+      "actionId": "8fd7c632-9c28-4138-a692-3dabd7be4631",
+      "tool": "read_text_file",
+      "result": {
+        "name": "prueba-7f687066-cb99-45e6-84ae-35fb99076a53.txt",
+        "bytes": 61,
+        "text": "Gorvet puede crear y leer texto con herramientas autorizadas."
+      }
+    },
+    {
+      "timestamp": "2026-10-14T18:47:55.053Z",
+      "type": "model.start",
+      "taskId": "ff541e0d-2028-4e38-bd4d-e978afd05612",
+      "agent": "Agente de texto",
+      "provider": "chatgpt",
+      "model": "gpt-6-luna"
+    },
+    {
+      "timestamp": "2026-10-14T18:48:01.533Z",
+      "type": "model.end",
+      "taskId": "ff541e0d-2028-4e38-bd4d-e978afd05612",
+      "agent": "Agente de texto",
+      "provider": "chatgpt",
+      "model": "gpt-6-luna",
+      "durationMs": 6480.440700000001,
+      "usage": {
+        "source": "chatgpt",
+        "inputTokens": 424,
+        "outputTokens": 17,
+        "totalTokens": 441
+      }
+    },
+    {
+      "timestamp": "2026-10-14T18:48:01.547Z",
+      "type": "task.end",
+      "taskId": "ff541e0d-2028-4e38-bd4d-e978afd05612",
+      "agent": "Agente de texto",
+      "provider": "chatgpt",
+      "model": "gpt-6-luna",
+      "durationMs": 19601.3321,
+      "result": "Gorvet puede crear y leer texto con herramientas autorizadas.",
+      "usage": {
+        "requests": 3,
+        "inputTokens": 954,
+        "outputTokens": 121,
+        "totalTokens": 1075,
+        "calls": [
+          {
+            "source": "chatgpt",
+            "inputTokens": 212,
+            "outputTokens": 60,
+            "totalTokens": 272
+          },
+          {
+            "source": "chatgpt",
+            "inputTokens": 318,
+            "outputTokens": 44,
+            "totalTokens": 362
+          },
+          {
+            "source": "chatgpt",
+            "inputTokens": 424,
+            "outputTokens": 17,
+            "totalTokens": 441
+          }
+        ]
+      }
+    }
+  ]
+}

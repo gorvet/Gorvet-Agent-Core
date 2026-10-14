@@ -1,0 +1,118 @@
+✔ redacta credenciales anidadas sin ocultar métricas de tokens (4.7076ms)
+✔ eventos secuenciales, timestamp y errores de destino visibles (7.1147ms)
+✔ traduce texto, instrucciones y esquemas; rechaza capacidades incompatibles (5.992ms)
+✔ conserva orden, firmas y dos llamadas paralelas una sola vez en el historial (3.4122ms)
+✔ uso real distingue pensamiento y campos ausentes (2.7176ms)
+✔ proveedor propaga abort y no contacta transporte con opciones rechazadas (1.8779ms)
+✔ la conversión fallida conserva métricas normalizadas sin adjuntar datos de respuesta (0.9906ms)
+✔ cancelación recibida después de inferencia conserva el consumo disponible (0.7661ms)
+✖ OAuth oficial: PKCE, loopback, cliente emitido, DPAPI y reinicio conservan sesión y host (5953.2184ms)
+✔ OAuth rechaza state sin guardar credenciales (1334.0181ms)
+✔ OAuth rechaza nonce sin guardar credenciales (1104.8894ms)
+✔ OAuth rechaza signature sin guardar credenciales (1441.4033ms)
+✔ OAuth rechaza issuer sin guardar credenciales (1525.3763ms)
+✔ OAuth rechaza audience sin guardar credenciales (1180.8946ms)
+✔ OAuth rechaza expired sin guardar credenciales (1251.3255ms)
+✔ OAuth rechaza client sin guardar credenciales (1064.7282ms)
+✔ OAuth rechaza reused-code sin guardar credenciales (1262.2824ms)
+✔ OAuth rechaza denied sin guardar credenciales (1432.8951ms)
+✔ Free/Plus se aceptan por permisos efectivos; identidad sola no autoriza catálogo ni inferencia (2598.5701ms)
+✔ OAuth rechaza cambio de identidad en reautorización y conserva la cuenta validada (5090.6867ms)
+✔ DPAPI real: dos procesos renuevan una sola vez y persisten el refresh rotado; invalid_grant retira sesión (11216.6928ms)
+✔ almacén OAuth rechaza rutas en repositorio y bloqueo concurrente falla explícitamente (60.8134ms)
+✔ selección por rigor/economía, elección explícita y rechazo de agente/modelo ajeno sin inferencia (321.6863ms)
+✔ modelo fijado por agente prevalece en rutas directa/planificada; override por tarea y mejora requieren autorización (302.8364ms)
+✔ dos tareas independientes se solapan; concurrencia uno serializa; decisiones y relaciones trazables (141.2997ms)
+✔ dependencias encadenadas reciben solo sus resultados; fallo bloquea dependientes y conserva independientes (114.4729ms)
+✔ planes cíclicos, agentes desconocidos, profundidad y límites inválidos se rechazan antes de trabajadores (139.6837ms)
+✔ presupuesto compartido se reserva antes del transporte bajo carreras; plazo opcional y cancelación (81.1042ms)
+✔ reintentos técnicos con mismo modelo respetan máximos, presupuesto y uso; no reintentan cuota (397.955ms)
+✔ reintentar una respuesta no repite la herramienta ya ejecutada; el historial se conserva (218.407ms)
+✔ calidad insuficiente mejora una vez sin herramientas; modelo fijo conserva elección salvo permiso (206.1635ms)
+✔ evaluación ambigua consulta sin mejorar; límite cero/uno corta mejoras sin cambiar por errores técnicos (344.9204ms)
+✔ inactividad SSE corta lectura bloqueada y se reinicia con progreso (335.4307ms)
+✔ recursos de archivos en conflicto se serializan y una colisión no sobrescribe contenido (230.4613ms)
+✔ presupuesto agotado en paralelo no deja tareas desaparecidas ni excede transportes (66.5419ms)
+✔ consulta humana cancelable no mejora sin respuesta; aprobación permite una mejora (155.2869ms)
+✔ cancelación durante backoff detiene reintentos y métricas por intento se suman una sola vez (54.2955ms)
+✖ HTTP/SSE real local: reconexión e inactividad conservan petición y presupuesto entre adaptador y Runner (394.5634ms)
+✔ selección por agente/tarea exacta, concurrente y sin fallback; registro inmutable (303.6236ms)
+✔ capacidades insuficientes se rechazan antes del transporte (9.9537ms)
+✔ groq: Runner y HTTP local completan crear/leer con historial, uso y herramientas (356.9253ms)
+✔ ollama: Runner y HTTP local completan crear/leer con historial, uso y herramientas (108.2335ms)
+✔ chatgpt: Runner y HTTP local completan crear/leer con historial, uso y herramientas (186.8132ms)
+✔ ChatGPT: SSE fallido, incompleto o interrumpido nunca acredita éxito y conserva métricas (7.091ms)
+✔ opciones incompatibles, cuota y catálogo ajeno no provocan transportes adicionales (1.7501ms)
+✔ conversión inválida conserva uso; secretos de transporte no se propagan; cancelación no reintenta (1.5683ms)
+✔ ChatGPT conserva razonamiento cifrado y llamadas en historial; CRLF dividido se decodifica (12.6585ms)
+✔ ChatGPT valida framing sin cabecera y cancela un stream bloqueado (4.3039ms)
+✔ configuración externa mantiene proveedores preparados desactivados y no inicializa credenciales (1.1277ms)
+✔ groq: autenticación, cuota y cancelación respetan el contrato común sin reintentos (1.3558ms)
+✔ ollama: autenticación, cuota y cancelación respetan el contrato común sin reintentos (0.9257ms)
+✔ chatgpt: autenticación, cuota y cancelación respetan el contrato común sin reintentos (0.9477ms)
+✔ SSE conserva snapshots parciales, cero explícito y uso previo en terminales sin métricas (6.0215ms)
+✔ Runner sanea errores SSE con/sin uso en resultado, eventos y JSONL sin duplicar consumo (403.7221ms)
+✔ Runner real crea/lee y aísla agentes, eventos y archivos entre aplicaciones (390.4378ms)
+✔ Gemini simulado recorre tres turnos mediante Runner preservando firma y uso (106.593ms)
+✔ errores del proveedor y contenido saneado en JSONL y resultado de error (257.0782ms)
+✔ fallo de herramienta termina la tarea sin repetir efectos (40.1201ms)
+✔ maxTurns limita ciclos; timeout cancela el transporte y close cancela tareas (392.1159ms)
+✔ agente sin herramientas no recibe permiso mediante instrucciones (112.6278ms)
+✔ configuración inválida falla antes de inferencia (1.5836ms)
+✔ uso de Gemini en error incomplete se conserva una sola vez (52.4099ms)
+✔ uso de Gemini en error blocked se conserva una sola vez (127.9677ms)
+✔ uso de Gemini en error empty se conserva una sola vez (248.4943ms)
+✔ uso de Gemini en error invalid se conserva una sola vez (59.9754ms)
+✔ uso de Gemini en error unknown se conserva una sola vez (59.6552ms)
+✔ error de herramienta conserva uso del modelo sin duplicarlo (73.2957ms)
+✔ crea y lee UTF-8; límite por bytes y rechazo de sobrescritura (390.0983ms)
+✔ rechaza escapes, rutas de Windows, ADS, nombres reservados y archivos no textuales (130.937ms)
+✔ rechaza junctions incluso dentro de la raíz y raíz enlazada (82.9768ms)
+✔ rechaza hardlinks (83.6809ms)
+﹣ rechaza enlaces simbólicos de archivo (125.3427ms) # Windows requiere Developer Mode o privilegio para crear este enlace.
+✔ validación, subcarpeta existente, UTF-8 inválido y cancelación (1290.2248ms)
+ℹ tests 73
+ℹ suites 0
+ℹ pass 70
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 1
+ℹ todo 0
+ℹ duration_ms 39743.5716
+
+✖ failing tests:
+
+test at test\oauth.test.js:65:1
+✖ OAuth oficial: PKCE, loopback, cliente emitido, DPAPI y reinicio conservan sesión y host (5953.2184ms)
+  [TypeError: fetch failed] {
+    [cause]: Error: bad port
+        at makeNetworkError (node:internal/deps/undici/undici:11806:35)
+        at mainFetch (node:internal/deps/undici/undici:13189:22)
+        at fetching (node:internal/deps/undici/undici:13176:7)
+        at fetch (node:internal/deps/undici/undici:13040:20)
+        at fetch (node:internal/deps/undici/undici:17708:10)
+        at fetch (node:internal/bootstrap/web/exposed-window-or-worker:83:12)
+        at openBrowser (file:///D:/work/Gorvet%20Agent%20Core/test/oauth.test.js:57:29)
+        at store.locked.signal.signal (file:///D:/work/Gorvet%20Agent%20Core/src/auth/chatgpt-auth.js:111:15)
+        at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+        at async Object.locked (file:///D:/work/Gorvet%20Agent%20Core/src/auth/protected-store.js:66:115)
+  }
+
+test at test\orchestrator.test.js:256:1
+✖ HTTP/SSE real local: reconexión e inactividad conservan petición y presupuesto entre adaptador y Runner (394.5634ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+
+  + 'failed'
+  - 'completed'
+
+      at TestContext.<anonymous> (file:///D:/work/Gorvet%20Agent%20Core/test/orchestrator.test.js:274:10)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'failed',
+    expected: 'completed',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

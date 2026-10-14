@@ -1,0 +1,274 @@
+{
+  "demo": false,
+  "verified": false,
+  "overlapped": false,
+  "artifacts": [
+    {
+      "id": "a",
+      "name": "a-0f8e3386-cacb-45e5-848b-c9b03691b4ea.txt",
+      "text": "Primer trabajo independiente.",
+      "matches": false
+    },
+    {
+      "id": "b",
+      "name": "b-0f8e3386-cacb-45e5-848b-c9b03691b4ea.txt",
+      "text": "Segundo trabajo independiente.",
+      "matches": false
+    }
+  ],
+  "executionId": "d663edd1-7df3-4514-9eff-bd0086db19cf",
+  "status": "failed",
+  "error": {
+    "code": "ORCHESTRATION_FAILED",
+    "message": "No se pudo completar la ejecución. Consulta los eventos y resultados parciales."
+  },
+  "tasks": [],
+  "questions": [],
+  "attempts": 5,
+  "usage": {
+    "requests": 0,
+    "inputTokens": null,
+    "outputTokens": null,
+    "totalTokens": null,
+    "unreportedAttempts": 5,
+    "calls": []
+  },
+  "results": [
+    {
+      "taskId": "6886f618-4e89-45c4-b2d4-2d614e1bde84",
+      "status": "failed",
+      "error": {
+        "name": "Error",
+        "code": "PROVIDER_NETWORK_ERROR",
+        "message": "No se pudo contactar con Gemini."
+      },
+      "usage": {
+        "requests": 0,
+        "inputTokens": null,
+        "outputTokens": null,
+        "totalTokens": null,
+        "unreportedAttempts": 5,
+        "calls": []
+      },
+      "actions": [
+        {
+          "timestamp": "2026-10-14T20:04:12.331Z",
+          "type": "task.start",
+          "taskId": "6886f618-4e89-45c4-b2d4-2d614e1bde84",
+          "executionId": "d663edd1-7df3-4514-9eff-bd0086db19cf",
+          "parentTaskId": "642bd549-45e9-436e-a684-dae193e7b619",
+          "agent": "Coordinador",
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite"
+        },
+        {
+          "timestamp": "2026-10-14T20:04:12.371Z",
+          "type": "model.start",
+          "taskId": "6886f618-4e89-45c4-b2d4-2d614e1bde84",
+          "executionId": "d663edd1-7df3-4514-9eff-bd0086db19cf",
+          "parentTaskId": "642bd549-45e9-436e-a684-dae193e7b619",
+          "agent": "Coordinador",
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite"
+        },
+        {
+          "timestamp": "2026-10-14T20:04:12.373Z",
+          "type": "model.attempt",
+          "taskId": "6886f618-4e89-45c4-b2d4-2d614e1bde84",
+          "executionId": "d663edd1-7df3-4514-9eff-bd0086db19cf",
+          "parentTaskId": "642bd549-45e9-436e-a684-dae193e7b619",
+          "agent": "Coordinador",
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "attempt": 1
+        },
+        {
+          "timestamp": "2026-10-14T20:04:42.397Z",
+          "type": "model.retry",
+          "taskId": "6886f618-4e89-45c4-b2d4-2d614e1bde84",
+          "executionId": "d663edd1-7df3-4514-9eff-bd0086db19cf",
+          "parentTaskId": "642bd549-45e9-436e-a684-dae193e7b619",
+          "agent": "Coordinador",
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "kind": "http",
+          "retry": 1,
+          "error": {
+            "name": "Error",
+            "code": "REQUEST_TIMEOUT",
+            "message": "Gemini superó el tiempo de espera de la solicitud."
+          }
+        },
+        {
+          "timestamp": "2026-10-14T20:04:42.622Z",
+          "type": "model.attempt",
+          "taskId": "6886f618-4e89-45c4-b2d4-2d614e1bde84",
+          "executionId": "d663edd1-7df3-4514-9eff-bd0086db19cf",
+          "parentTaskId": "642bd549-45e9-436e-a684-dae193e7b619",
+          "agent": "Coordinador",
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "attempt": 2
+        },
+        {
+          "timestamp": "2026-10-14T20:04:53.015Z",
+          "type": "model.retry",
+          "taskId": "6886f618-4e89-45c4-b2d4-2d614e1bde84",
+          "executionId": "d663edd1-7df3-4514-9eff-bd0086db19cf",
+          "parentTaskId": "642bd549-45e9-436e-a684-dae193e7b619",
+          "agent": "Coordinador",
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "kind": "http",
+          "retry": 2,
+          "error": {
+            "name": "Error",
+            "code": "PROVIDER_NETWORK_ERROR",
+            "message": "No se pudo contactar con Gemini."
+          }
+        },
+        {
+          "timestamp": "2026-10-14T20:04:53.420Z",
+          "type": "model.attempt",
+          "taskId": "6886f618-4e89-45c4-b2d4-2d614e1bde84",
+          "executionId": "d663edd1-7df3-4514-9eff-bd0086db19cf",
+          "parentTaskId": "642bd549-45e9-436e-a684-dae193e7b619",
+          "agent": "Coordinador",
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "attempt": 3
+        },
+        {
+          "timestamp": "2026-10-14T20:05:04.050Z",
+          "type": "model.retry",
+          "taskId": "6886f618-4e89-45c4-b2d4-2d614e1bde84",
+          "executionId": "d663edd1-7df3-4514-9eff-bd0086db19cf",
+          "parentTaskId": "642bd549-45e9-436e-a684-dae193e7b619",
+          "agent": "Coordinador",
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "kind": "http",
+          "retry": 3,
+          "error": {
+            "name": "Error",
+            "code": "PROVIDER_NETWORK_ERROR",
+            "message": "No se pudo contactar con Gemini."
+          }
+        },
+        {
+          "timestamp": "2026-10-14T20:05:04.864Z",
+          "type": "model.attempt",
+          "taskId": "6886f618-4e89-45c4-b2d4-2d614e1bde84",
+          "executionId": "d663edd1-7df3-4514-9eff-bd0086db19cf",
+          "parentTaskId": "642bd549-45e9-436e-a684-dae193e7b619",
+          "agent": "Coordinador",
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "attempt": 4
+        },
+        {
+          "timestamp": "2026-10-14T20:05:34.880Z",
+          "type": "model.retry",
+          "taskId": "6886f618-4e89-45c4-b2d4-2d614e1bde84",
+          "executionId": "d663edd1-7df3-4514-9eff-bd0086db19cf",
+          "parentTaskId": "642bd549-45e9-436e-a684-dae193e7b619",
+          "agent": "Coordinador",
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "kind": "http",
+          "retry": 4,
+          "error": {
+            "name": "Error",
+            "code": "REQUEST_TIMEOUT",
+            "message": "Gemini superó el tiempo de espera de la solicitud."
+          }
+        },
+        {
+          "timestamp": "2026-10-14T20:05:36.493Z",
+          "type": "model.attempt",
+          "taskId": "6886f618-4e89-45c4-b2d4-2d614e1bde84",
+          "executionId": "d663edd1-7df3-4514-9eff-bd0086db19cf",
+          "parentTaskId": "642bd549-45e9-436e-a684-dae193e7b619",
+          "agent": "Coordinador",
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "attempt": 5
+        },
+        {
+          "timestamp": "2026-10-14T20:05:46.953Z",
+          "type": "model.error",
+          "taskId": "6886f618-4e89-45c4-b2d4-2d614e1bde84",
+          "executionId": "d663edd1-7df3-4514-9eff-bd0086db19cf",
+          "parentTaskId": "642bd549-45e9-436e-a684-dae193e7b619",
+          "agent": "Coordinador",
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "durationMs": 94582.7568,
+          "error": {
+            "name": "Error",
+            "code": "PROVIDER_NETWORK_ERROR",
+            "message": "No se pudo contactar con Gemini."
+          }
+        },
+        {
+          "timestamp": "2026-10-14T20:05:46.968Z",
+          "type": "task.error",
+          "taskId": "6886f618-4e89-45c4-b2d4-2d614e1bde84",
+          "executionId": "d663edd1-7df3-4514-9eff-bd0086db19cf",
+          "parentTaskId": "642bd549-45e9-436e-a684-dae193e7b619",
+          "agent": "Coordinador",
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "durationMs": 94637.1155,
+          "error": {
+            "name": "Error",
+            "code": "PROVIDER_NETWORK_ERROR",
+            "message": "No se pudo contactar con Gemini."
+          },
+          "usage": {
+            "requests": 0,
+            "inputTokens": null,
+            "outputTokens": null,
+            "totalTokens": null,
+            "unreportedAttempts": 5,
+            "calls": []
+          }
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "timestamp": "2026-10-14T20:04:12.310Z",
+      "type": "execution.start",
+      "executionId": "d663edd1-7df3-4514-9eff-bd0086db19cf",
+      "parentTaskId": "642bd549-45e9-436e-a684-dae193e7b619",
+      "maxCalls": 6,
+      "timeoutMs": null,
+      "maxConcurrency": 2,
+      "maxDepth": 1
+    },
+    {
+      "timestamp": "2026-10-14T20:05:46.971Z",
+      "type": "execution.error",
+      "executionId": "d663edd1-7df3-4514-9eff-bd0086db19cf",
+      "parentTaskId": "642bd549-45e9-436e-a684-dae193e7b619",
+      "code": "ORCHESTRATION_FAILED"
+    },
+    {
+      "timestamp": "2026-10-14T20:05:46.974Z",
+      "type": "execution.end",
+      "executionId": "d663edd1-7df3-4514-9eff-bd0086db19cf",
+      "parentTaskId": "642bd549-45e9-436e-a684-dae193e7b619",
+      "attempts": 5,
+      "usage": {
+        "requests": 0,
+        "inputTokens": null,
+        "outputTokens": null,
+        "totalTokens": null,
+        "unreportedAttempts": 5,
+        "calls": []
+      }
+    }
+  ]
+}

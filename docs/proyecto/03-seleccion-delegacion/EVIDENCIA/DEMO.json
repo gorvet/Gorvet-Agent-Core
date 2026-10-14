@@ -1,0 +1,1210 @@
+{
+  "demo": true,
+  "verified": true,
+  "overlapped": true,
+  "artifacts": [
+    {
+      "id": "a",
+      "name": "a-536d0f13-6dce-4a18-9a7f-941b7e469043.txt",
+      "text": "Primer trabajo independiente.",
+      "matches": true
+    },
+    {
+      "id": "b",
+      "name": "b-536d0f13-6dce-4a18-9a7f-941b7e469043.txt",
+      "text": "Segundo trabajo independiente.",
+      "matches": true
+    }
+  ],
+  "executionId": "4c80c048-4cdb-4fe9-8215-fbee08233a1c",
+  "status": "completed",
+  "output": "Primer trabajo independiente.\nSegundo trabajo independiente.",
+  "plan": {
+    "mode": "parallel",
+    "reason": "Dos archivos distintos e independientes.",
+    "tasks": [
+      {
+        "id": "a",
+        "agent": "a",
+        "input": "Crea a-536d0f13-6dce-4a18-9a7f-941b7e469043.txt con el contenido exacto Primer trabajo independiente.. Devuelve ese contenido.",
+        "rigor": "simple",
+        "dependsOn": [],
+        "criteria": [
+          "Crear a-536d0f13-6dce-4a18-9a7f-941b7e469043.txt con el texto Primer trabajo independiente."
+        ]
+      },
+      {
+        "id": "b",
+        "agent": "b",
+        "input": "Crea b-536d0f13-6dce-4a18-9a7f-941b7e469043.txt con el contenido exacto Segundo trabajo independiente.. Devuelve ese contenido.",
+        "rigor": "simple",
+        "dependsOn": [],
+        "criteria": [
+          "Crear b-536d0f13-6dce-4a18-9a7f-941b7e469043.txt con el texto Segundo trabajo independiente."
+        ]
+      }
+    ]
+  },
+  "tasks": [
+    {
+      "id": "a",
+      "agent": "a",
+      "selection": {
+        "provider": "demo",
+        "model": "fixture"
+      },
+      "modelsUsed": [
+        {
+          "provider": "demo",
+          "model": "fixture"
+        }
+      ],
+      "status": "completed",
+      "started": "2026-10-14T19:56:29.340Z",
+      "ended": "2026-10-14T19:56:29.591Z",
+      "result": {
+        "taskId": "926f968e-1aae-4351-b13c-c09e77f097f3",
+        "status": "completed",
+        "output": "Primer trabajo independiente.",
+        "usage": {
+          "requests": 2,
+          "inputTokens": null,
+          "outputTokens": null,
+          "totalTokens": null,
+          "calls": [
+            {
+              "source": "unreported",
+              "inputTokens": null,
+              "outputTokens": null,
+              "totalTokens": null
+            },
+            {
+              "source": "unreported",
+              "inputTokens": null,
+              "outputTokens": null,
+              "totalTokens": null
+            }
+          ]
+        },
+        "actions": [
+          {
+            "timestamp": "2026-10-14T19:56:29.344Z",
+            "type": "task.start",
+            "taskId": "926f968e-1aae-4351-b13c-c09e77f097f3",
+            "executionId": "4c80c048-4cdb-4fe9-8215-fbee08233a1c",
+            "parentTaskId": "bd3d7a34-a0db-406d-82ed-023ba5a22bea",
+            "agent": "Archivo a",
+            "provider": "demo",
+            "model": "fixture"
+          },
+          {
+            "timestamp": "2026-10-14T19:56:29.359Z",
+            "type": "model.start",
+            "taskId": "926f968e-1aae-4351-b13c-c09e77f097f3",
+            "executionId": "4c80c048-4cdb-4fe9-8215-fbee08233a1c",
+            "parentTaskId": "bd3d7a34-a0db-406d-82ed-023ba5a22bea",
+            "agent": "Archivo a",
+            "provider": "demo",
+            "model": "fixture"
+          },
+          {
+            "timestamp": "2026-10-14T19:56:29.369Z",
+            "type": "model.attempt",
+            "taskId": "926f968e-1aae-4351-b13c-c09e77f097f3",
+            "executionId": "4c80c048-4cdb-4fe9-8215-fbee08233a1c",
+            "parentTaskId": "bd3d7a34-a0db-406d-82ed-023ba5a22bea",
+            "agent": "Archivo a",
+            "provider": "demo",
+            "model": "fixture",
+            "attempt": 2
+          },
+          {
+            "timestamp": "2026-10-14T19:56:29.400Z",
+            "type": "model.end",
+            "taskId": "926f968e-1aae-4351-b13c-c09e77f097f3",
+            "executionId": "4c80c048-4cdb-4fe9-8215-fbee08233a1c",
+            "parentTaskId": "bd3d7a34-a0db-406d-82ed-023ba5a22bea",
+            "agent": "Archivo a",
+            "provider": "demo",
+            "model": "fixture",
+            "durationMs": 41.04310000000032,
+            "usage": {
+              "source": "unreported",
+              "inputTokens": null,
+              "outputTokens": null,
+              "totalTokens": null
+            }
+          },
+          {
+            "timestamp": "2026-10-14T19:56:29.430Z",
+            "type": "tool.start",
+            "taskId": "926f968e-1aae-4351-b13c-c09e77f097f3",
+            "executionId": "4c80c048-4cdb-4fe9-8215-fbee08233a1c",
+            "parentTaskId": "bd3d7a34-a0db-406d-82ed-023ba5a22bea",
+            "agent": "Archivo a",
+            "provider": "demo",
+            "model": "fixture",
+            "actionId": "2099356e-1652-4f6b-bc10-c755be6d7d24",
+            "tool": "create_text_file",
+            "arguments": {
+              "name": "a-536d0f13-6dce-4a18-9a7f-941b7e469043.txt",
+              "text": "Primer trabajo independiente."
+            }
+          },
+          {
+            "timestamp": "2026-10-14T19:56:29.489Z",
+            "type": "tool.end",
+            "taskId": "926f968e-1aae-4351-b13c-c09e77f097f3",
+            "executionId": "4c80c048-4cdb-4fe9-8215-fbee08233a1c",
+            "parentTaskId": "bd3d7a34-a0db-406d-82ed-023ba5a22bea",
+            "agent": "Archivo a",
+            "provider": "demo",
+            "model": "fixture",
+            "actionId": "2099356e-1652-4f6b-bc10-c755be6d7d24",
+            "tool": "create_text_file",
+            "result": {
+              "name": "a-536d0f13-6dce-4a18-9a7f-941b7e469043.txt",
+              "bytes": 29
+            }
+          },
+          {
+            "timestamp": "2026-10-14T19:56:29.502Z",
+            "type": "model.start",
+            "taskId": "926f968e-1aae-4351-b13c-c09e77f097f3",
+            "executionId": "4c80c048-4cdb-4fe9-8215-fbee08233a1c",
+            "parentTaskId": "bd3d7a34-a0db-406d-82ed-023ba5a22bea",
+            "agent": "Archivo a",
+            "provider": "demo",
+            "model": "fixture"
+          },
+          {
+            "timestamp": "2026-10-14T19:56:29.505Z",
+            "type": "model.attempt",
+            "taskId": "926f968e-1aae-4351-b13c-c09e77f097f3",
+            "executionId": "4c80c048-4cdb-4fe9-8215-fbee08233a1c",
+            "parentTaskId": "bd3d7a34-a0db-406d-82ed-023ba5a22bea",
+            "agent": "Archivo a",
+            "provider": "demo",
+            "model": "fixture",
+            "attempt": 4
+          },
+          {
+            "timestamp": "2026-10-14T19:56:29.541Z",
+            "type": "model.end",
+            "taskId": "926f968e-1aae-4351-b13c-c09e77f097f3",
+            "executionId": "4c80c048-4cdb-4fe9-8215-fbee08233a1c",
+            "parentTaskId": "bd3d7a34-a0db-406d-82ed-023ba5a22bea",
+            "agent": "Archivo a",
+            "provider": "demo",
+            "model": "fixture",
+            "durationMs": 39.40000000000009,
+            "usage": {
+              "source": "unreported",
+              "inputTokens": null,
+              "outputTokens": null,
+              "totalTokens": null
+            }
+          },
+          {
+            "timestamp": "2026-10-14T19:56:29.574Z",
+            "type": "task.end",
+            "taskId": "926f968e-1aae-4351-b13c-c09e77f097f3",
+            "executionId": "4c80c048-4cdb-4fe9-8215-fbee08233a1c",
+            "parentTaskId": "bd3d7a34-a0db-406d-82ed-023ba5a22bea",
+            "agent": "Archivo a",
+            "provider": "demo",
+            "model": "fixture",
+            "durationMs": 229.91910000000007,
+            "result": "Primer trabajo independiente.",
+            "usage": {
+              "requests": 2,
+              "inputTokens": null,
+              "outputTokens": null,
+              "totalTokens": null,
+              "calls": [
+                {
+                  "source": "unreported",
+                  "inputTokens": null,
+                  "outputTokens": null,
+                  "totalTokens": null
+                },
+                {
+                  "source": "unreported",
+                  "inputTokens": null,
+                  "outputTokens": null,
+                  "totalTokens": null
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "improvements": 0
+    },
+    {
+      "id": "b",
+      "agent": "b",
+      "selection": {
+        "provider": "demo",
+        "model": "fixture"
+      },
+      "modelsUsed": [
+        {
+          "provider": "demo",
+          "model": "fixture"
+        }
+      ],
+      "status": "completed",
+      "started": "2026-10-14T19:56:29.342Z",
+      "ended": "2026-10-14T19:56:29.620Z",
+      "result": {
+        "taskId": "fdf74307-f434-49ea-8314-d5485362ab2d",
+        "status": "completed",
+        "output": "Segundo trabajo independiente.",
+        "usage": {
+          "requests": 2,
+          "inputTokens": null,
+          "outputTokens": null,
+          "totalTokens": null,
+          "calls": [
+            {
+              "source": "unreported",
+              "inputTokens": null,
+              "outputTokens": null,
+              "totalTokens": null
+            },
+            {
+              "source": "unreported",
+              "inputTokens": null,
+              "outputTokens": null,
+              "totalTokens": null
+            }
+          ]
+        },
+        "actions": [
+          {
+            "timestamp": "2026-10-14T19:56:29.347Z",
+            "type": "task.start",
+            "taskId": "fdf74307-f434-49ea-8314-d5485362ab2d",
+            "executionId": "4c80c048-4cdb-4fe9-8215-fbee08233a1c",
+            "parentTaskId": "bd3d7a34-a0db-406d-82ed-023ba5a22bea",
+            "agent": "Archivo b",
+            "provider": "demo",
+            "model": "fixture"
+          },
+          {
+            "timestamp": "2026-10-14T19:56:29.364Z",
+            "type": "model.start",
+            "taskId": "fdf74307-f434-49ea-8314-d5485362ab2d",
+            "executionId": "4c80c048-4cdb-4fe9-8215-fbee08233a1c",
+            "parentTaskId": "bd3d7a34-a0db-406d-82ed-023ba5a22bea",
+            "agent": "Archivo b",
+            "provider": "demo",
+            "model": "fixture"
+          },
+          {
+            "timestamp": "2026-10-14T19:56:29.371Z",
+            "type": "model.attempt",
+            "taskId": "fdf74307-f434-49ea-8314-d5485362ab2d",
+            "executionId": "4c80c048-4cdb-4fe9-8215-fbee08233a1c",
+            "parentTaskId": "bd3d7a34-a0db-406d-82ed-023ba5a22bea",
+            "agent": "Archivo b",
+            "provider": "demo",
+            "model": "fixture",
+            "attempt": 3
+          },
+          {
+            "timestamp": "2026-10-14T19:56:29.400Z",
+            "type": "model.end",
+            "taskId": "fdf74307-f434-49ea-8314-d5485362ab2d",
+            "executionId": "4c80c048-4cdb-4fe9-8215-fbee08233a1c",
+            "parentTaskId": "bd3d7a34-a0db-406d-82ed-023ba5a22bea",
+            "agent": "Archivo b",
+            "provider": "demo",
+            "model": "fixture",
+            "durationMs": 35.76660000000038,
+            "usage": {
+              "source": "unreported",
+              "inputTokens": null,
+              "outputTokens": null,
+              "totalTokens": null
+            }
+          },
+          {
+            "timestamp": "2026-10-14T19:56:29.453Z",
+            "type": "tool.start",
+            "taskId": "fdf74307-f434-49ea-8314-d5485362ab2d",
+            "executionId": "4c80c048-4cdb-4fe9-8215-fbee08233a1c",
+            "parentTaskId": "bd3d7a34-a0db-406d-82ed-023ba5a22bea",
+            "agent": "Archivo b",
+            "provider": "demo",
+            "model": "fixture",
+            "actionId": "bdcd22d8-aede-4371-8b40-120897082116",
+            "tool": "create_text_file",
+            "arguments": {
+              "name": "b-536d0f13-6dce-4a18-9a7f-941b7e469043.txt",
+              "text": "Segundo trabajo independiente."
+            }
+          },
+          {
+            "timestamp": "2026-10-14T19:56:29.504Z",
+            "type": "tool.end",
+            "taskId": "fdf74307-f434-49ea-8314-d5485362ab2d",
+            "executionId": "4c80c048-4cdb-4fe9-8215-fbee08233a1c",
+            "parentTaskId": "bd3d7a34-a0db-406d-82ed-023ba5a22bea",
+            "agent": "Archivo b",
+            "provider": "demo",
+            "model": "fixture",
+            "actionId": "bdcd22d8-aede-4371-8b40-120897082116",
+            "tool": "create_text_file",
+            "result": {
+              "name": "b-536d0f13-6dce-4a18-9a7f-941b7e469043.txt",
+              "bytes": 30
+            }
+          },
+          {
+            "timestamp": "2026-10-14T19:56:29.516Z",
+            "type": "model.start",
+            "taskId": "fdf74307-f434-49ea-8314-d5485362ab2d",
+            "executionId": "4c80c048-4cdb-4fe9-8215-fbee08233a1c",
+            "parentTaskId": "bd3d7a34-a0db-406d-82ed-023ba5a22bea",
+            "agent": "Archivo b",
+            "provider": "demo",
+            "model": "fixture"
+          },
+          {
+            "timestamp": "2026-10-14T19:56:29.559Z",
+            "type": "model.attempt",
+            "taskId": "fdf74307-f434-49ea-8314-d5485362ab2d",
+            "executionId": "4c80c048-4cdb-4fe9-8215-fbee08233a1c",
+            "parentTaskId": "bd3d7a34-a0db-406d-82ed-023ba5a22bea",
+            "agent": "Archivo b",
+            "provider": "demo",
+            "model": "fixture",
+            "attempt": 5
+          },
+          {
+            "timestamp": "2026-10-14T19:56:29.589Z",
+            "type": "model.end",
+            "taskId": "fdf74307-f434-49ea-8314-d5485362ab2d",
+            "executionId": "4c80c048-4cdb-4fe9-8215-fbee08233a1c",
+            "parentTaskId": "bd3d7a34-a0db-406d-82ed-023ba5a22bea",
+            "agent": "Archivo b",
+            "provider": "demo",
+            "model": "fixture",
+            "durationMs": 72.80970000000025,
+            "usage": {
+              "source": "unreported",
+              "inputTokens": null,
+              "outputTokens": null,
+              "totalTokens": null
+            }
+          },
+          {
+            "timestamp": "2026-10-14T19:56:29.602Z",
+            "type": "task.end",
+            "taskId": "fdf74307-f434-49ea-8314-d5485362ab2d",
+            "executionId": "4c80c048-4cdb-4fe9-8215-fbee08233a1c",
+            "parentTaskId": "bd3d7a34-a0db-406d-82ed-023ba5a22bea",
+            "agent": "Archivo b",
+            "provider": "demo",
+            "model": "fixture",
+            "durationMs": 254.68190000000004,
+            "result": "Segundo trabajo independiente.",
+            "usage": {
+              "requests": 2,
+              "inputTokens": null,
+              "outputTokens": null,
+              "totalTokens": null,
+              "calls": [
+                {
+                  "source": "unreported",
+                  "inputTokens": null,
+                  "outputTokens": null,
+                  "totalTokens": null
+                },
+                {
+                  "source": "unreported",
+                  "inputTokens": null,
+                  "outputTokens": null,
+                  "totalTokens": null
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "improvements": 0
+    }
+  ],
+  "questions": [],
+  "attempts": 6,
+  "usage": {
+    "requests": 6,
+    "inputTokens": null,
+    "outputTokens": null,
+    "totalTokens": null,
+    "unreportedAttempts": 0,
+    "calls": [
+      {
+        "source": "unreported",
+        "inputTokens": null,
+        "outputTokens": null,
+        "totalTokens": null
+      },
+      {
+        "source": "unreported",
+        "inputTokens": null,
+        "outputTokens": null,
+        "totalTokens": null
+      },
+      {
+        "source": "unreported",
+        "inputTokens": null,
+        "outputTokens": null,
+        "totalTokens": null
+      },
+      {
+        "source": "unreported",
+        "inputTokens": null,
+        "outputTokens": null,
+        "totalTokens": null
+      },
+      {
+        "source": "unreported",
+        "inputTokens": null,
+        "outputTokens": null,
+        "totalTokens": null
+      },
+      {
+        "source": "unreported",
+        "inputTokens": null,
+        "outputTokens": null,
+        "totalTokens": null
+      }
+    ]
+  },
+  "results": [
+    {
+      "taskId": "3afdfa65-b77a-4704-b642-643f253d4847",
+      "status": "completed",
+      "output": "{\"mode\":\"parallel\",\"reason\":\"Dos archivos distintos e independientes.\",\"tasks\":[{\"id\":\"a\",\"agent\":\"a\",\"input\":\"Crea a-536d0f13-6dce-4a18-9a7f-941b7e469043.txt con el contenido exacto Primer trabajo independiente.. Devuelve ese contenido.\",\"rigor\":\"simple\",\"dependsOn\":[],\"criteria\":[\"Crear a-536d0f13-6dce-4a18-9a7f-941b7e469043.txt con el texto Primer trabajo independiente.\"]},{\"id\":\"b\",\"agent\":\"b\",\"input\":\"Crea b-536d0f13-6dce-4a18-9a7f-941b7e469043.txt con el contenido exacto Segundo trabajo independiente.. Devuelve ese contenido.\",\"rigor\":\"simple\",\"dependsOn\":[],\"criteria\":[\"Crear b-536d0f13-6dce-4a18-9a7f-941b7e469043.txt con el texto Segundo trabajo independiente.\"]}]}",
+      "usage": {
+        "requests": 1,
+        "inputTokens": null,
+        "outputTokens": null,
+        "totalTokens": null,
+        "calls": [
+          {
+            "source": "unreported",
+            "inputTokens": null,
+            "outputTokens": null,
+            "totalTokens": null
+          }
+        ]
+      },
+      "actions": [
+        {
+          "timestamp": "2026-10-14T19:56:29.253Z",
+          "type": "task.start",
+          "taskId": "3afdfa65-b77a-4704-b642-643f253d4847",
+          "executionId": "4c80c048-4cdb-4fe9-8215-fbee08233a1c",
+          "parentTaskId": "bd3d7a34-a0db-406d-82ed-023ba5a22bea",
+          "agent": "Coordinador",
+          "provider": "demo",
+          "model": "fixture"
+        },
+        {
+          "timestamp": "2026-10-14T19:56:29.295Z",
+          "type": "model.start",
+          "taskId": "3afdfa65-b77a-4704-b642-643f253d4847",
+          "executionId": "4c80c048-4cdb-4fe9-8215-fbee08233a1c",
+          "parentTaskId": "bd3d7a34-a0db-406d-82ed-023ba5a22bea",
+          "agent": "Coordinador",
+          "provider": "demo",
+          "model": "fixture"
+        },
+        {
+          "timestamp": "2026-10-14T19:56:29.300Z",
+          "type": "model.attempt",
+          "taskId": "3afdfa65-b77a-4704-b642-643f253d4847",
+          "executionId": "4c80c048-4cdb-4fe9-8215-fbee08233a1c",
+          "parentTaskId": "bd3d7a34-a0db-406d-82ed-023ba5a22bea",
+          "agent": "Coordinador",
+          "provider": "demo",
+          "model": "fixture",
+          "attempt": 1
+        },
+        {
+          "timestamp": "2026-10-14T19:56:29.304Z",
+          "type": "model.end",
+          "taskId": "3afdfa65-b77a-4704-b642-643f253d4847",
+          "executionId": "4c80c048-4cdb-4fe9-8215-fbee08233a1c",
+          "parentTaskId": "bd3d7a34-a0db-406d-82ed-023ba5a22bea",
+          "agent": "Coordinador",
+          "provider": "demo",
+          "model": "fixture",
+          "durationMs": 8.369599999999991,
+          "usage": {
+            "source": "unreported",
+            "inputTokens": null,
+            "outputTokens": null,
+            "totalTokens": null
+          }
+        },
+        {
+          "timestamp": "2026-10-14T19:56:29.323Z",
+          "type": "task.end",
+          "taskId": "3afdfa65-b77a-4704-b642-643f253d4847",
+          "executionId": "4c80c048-4cdb-4fe9-8215-fbee08233a1c",
+          "parentTaskId": "bd3d7a34-a0db-406d-82ed-023ba5a22bea",
+          "agent": "Coordinador",
+          "provider": "demo",
+          "model": "fixture",
+          "durationMs": 69.51219999999967,
+          "result": "{\"mode\":\"parallel\",\"reason\":\"Dos archivos distintos e independientes.\",\"tasks\":[{\"id\":\"a\",\"agent\":\"a\",\"input\":\"Crea a-536d0f13-6dce-4a18-9a7f-941b7e469043.txt con el contenido exacto Primer trabajo independiente.. Devuelve ese contenido.\",\"rigor\":\"simple\",\"dependsOn\":[],\"criteria\":[\"Crear a-536d0f13-6dce-4a18-9a7f-941b7e469043.txt con el texto Primer trabajo independiente.\"]},{\"id\":\"b\",\"agent\":\"b\",\"input\":\"Crea b-536d0f13-6dce-4a18-9a7f-941b7e469043.txt con el contenido exacto Segundo trabajo independiente.. Devuelve ese contenido.\",\"rigor\":\"simple\",\"dependsOn\":[],\"criteria\":[\"Crear b-536d0f13-6dce-4a18-9a7f-941b7e469043.txt con el texto Segundo trabajo independiente.\"]}]}",
+          "usage": {
+            "requests": 1,
+            "inputTokens": null,
+            "outputTokens": null,
+            "totalTokens": null,
+            "calls": [
+              {
+                "source": "unreported",
+                "inputTokens": null,
+                "outputTokens": null,
+                "totalTokens": null
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "taskId": "926f968e-1aae-4351-b13c-c09e77f097f3",
+      "status": "completed",
+      "output": "Primer trabajo independiente.",
+      "usage": {
+        "requests": 2,
+        "inputTokens": null,
+        "outputTokens": null,
+        "totalTokens": null,
+        "calls": [
+          {
+            "source": "unreported",
+            "inputTokens": null,
+            "outputTokens": null,
+            "totalTokens": null
+          },
+          {
+            "source": "unreported",
+            "inputTokens": null,
+            "outputTokens": null,
+            "totalTokens": null
+          }
+        ]
+      },
+      "actions": [
+        {
+          "timestamp": "2026-10-14T19:56:29.344Z",
+          "type": "task.start",
+          "taskId": "926f968e-1aae-4351-b13c-c09e77f097f3",
+          "executionId": "4c80c048-4cdb-4fe9-8215-fbee08233a1c",
+          "parentTaskId": "bd3d7a34-a0db-406d-82ed-023ba5a22bea",
+          "agent": "Archivo a",
+          "provider": "demo",
+          "model": "fixture"
+        },
+        {
+          "timestamp": "2026-10-14T19:56:29.359Z",
+          "type": "model.start",
+          "taskId": "926f968e-1aae-4351-b13c-c09e77f097f3",
+          "executionId": "4c80c048-4cdb-4fe9-8215-fbee08233a1c",
+          "parentTaskId": "bd3d7a34-a0db-406d-82ed-023ba5a22bea",
+          "agent": "Archivo a",
+          "provider": "demo",
+          "model": "fixture"
+        },
+        {
+          "timestamp": "2026-10-14T19:56:29.369Z",
+          "type": "model.attempt",
+          "taskId": "926f968e-1aae-4351-b13c-c09e77f097f3",
+          "executionId": "4c80c048-4cdb-4fe9-8215-fbee08233a1c",
+          "parentTaskId": "bd3d7a34-a0db-406d-82ed-023ba5a22bea",
+          "agent": "Archivo a",
+          "provider": "demo",
+          "model": "fixture",
+          "attempt": 2
+        },
+        {
+          "timestamp": "2026-10-14T19:56:29.400Z",
+          "type": "model.end",
+          "taskId": "926f968e-1aae-4351-b13c-c09e77f097f3",
+          "executionId": "4c80c048-4cdb-4fe9-8215-fbee08233a1c",
+          "parentTaskId": "bd3d7a34-a0db-406d-82ed-023ba5a22bea",
+          "agent": "Archivo a",
+          "provider": "demo",
+          "model": "fixture",
+          "durationMs": 41.04310000000032,
+          "usage": {
+            "source": "unreported",
+            "inputTokens": null,
+            "outputTokens": null,
+            "totalTokens": null
+          }
+        },
+        {
+          "timestamp": "2026-10-14T19:56:29.430Z",
+          "type": "tool.start",
+          "taskId": "926f968e-1aae-4351-b13c-c09e77f097f3",
+          "executionId": "4c80c048-4cdb-4fe9-8215-fbee08233a1c",
+          "parentTaskId": "bd3d7a34-a0db-406d-82ed-023ba5a22bea",
+          "agent": "Archivo a",
+          "provider": "demo",
+          "model": "fixture",
+          "actionId": "2099356e-1652-4f6b-bc10-c755be6d7d24",
+          "tool": "create_text_file",
+          "arguments": {
+            "name": "a-536d0f13-6dce-4a18-9a7f-941b7e469043.txt",
+            "text": "Primer trabajo independiente."
+          }
+        },
+        {
+          "timestamp": "2026-10-14T19:56:29.489Z",
+          "type": "tool.end",
+          "taskId": "926f968e-1aae-4351-b13c-c09e77f097f3",
+          "executionId": "4c80c048-4cdb-4fe9-8215-fbee08233a1c",
+          "parentTaskId": "bd3d7a34-a0db-406d-82ed-023ba5a22bea",
+          "agent": "Archivo a",
+          "provider": "demo",
+          "model": "fixture",
+          "actionId": "2099356e-1652-4f6b-bc10-c755be6d7d24",
+          "tool": "create_text_file",
+          "result": {
+            "name": "a-536d0f13-6dce-4a18-9a7f-941b7e469043.txt",
+            "bytes": 29
+          }
+        },
+        {
+          "timestamp": "2026-10-14T19:56:29.502Z",
+          "type": "model.start",
+          "taskId": "926f968e-1aae-4351-b13c-c09e77f097f3",
+          "executionId": "4c80c048-4cdb-4fe9-8215-fbee08233a1c",
+          "parentTaskId": "bd3d7a34-a0db-406d-82ed-023ba5a22bea",
+          "agent": "Archivo a",
+          "provider": "demo",
+          "model": "fixture"
+        },
+        {
+          "timestamp": "2026-10-14T19:56:29.505Z",
+          "type": "model.attempt",
+          "taskId": "926f968e-1aae-4351-b13c-c09e77f097f3",
+          "executionId": "4c80c048-4cdb-4fe9-8215-fbee08233a1c",
+          "parentTaskId": "bd3d7a34-a0db-406d-82ed-023ba5a22bea",
+          "agent": "Archivo a",
+          "provider": "demo",
+          "model": "fixture",
+          "attempt": 4
+        },
+        {
+          "timestamp": "2026-10-14T19:56:29.541Z",
+          "type": "model.end",
+          "taskId": "926f968e-1aae-4351-b13c-c09e77f097f3",
+          "executionId": "4c80c048-4cdb-4fe9-8215-fbee08233a1c",
+          "parentTaskId": "bd3d7a34-a0db-406d-82ed-023ba5a22bea",
+          "agent": "Archivo a",
+          "provider": "demo",
+          "model": "fixture",
+          "durationMs": 39.40000000000009,
+          "usage": {
+            "source": "unreported",
+            "inputTokens": null,
+            "outputTokens": null,
+            "totalTokens": null
+          }
+        },
+        {
+          "timestamp": "2026-10-14T19:56:29.574Z",
+          "type": "task.end",
+          "taskId": "926f968e-1aae-4351-b13c-c09e77f097f3",
+          "executionId": "4c80c048-4cdb-4fe9-8215-fbee08233a1c",
+          "parentTaskId": "bd3d7a34-a0db-406d-82ed-023ba5a22bea",
+          "agent": "Archivo a",
+          "provider": "demo",
+          "model": "fixture",
+          "durationMs": 229.91910000000007,
+          "result": "Primer trabajo independiente.",
+          "usage": {
+            "requests": 2,
+            "inputTokens": null,
+            "outputTokens": null,
+            "totalTokens": null,
+            "calls": [
+              {
+                "source": "unreported",
+                "inputTokens": null,
+                "outputTokens": null,
+                "totalTokens": null
+              },
+              {
+                "source": "unreported",
+                "inputTokens": null,
+                "outputTokens": null,
+                "totalTokens": null
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "taskId": "fdf74307-f434-49ea-8314-d5485362ab2d",
+      "status": "completed",
+      "output": "Segundo trabajo independiente.",
+      "usage": {
+        "requests": 2,
+        "inputTokens": null,
+        "outputTokens": null,
+        "totalTokens": null,
+        "calls": [
+          {
+            "source": "unreported",
+            "inputTokens": null,
+            "outputTokens": null,
+            "totalTokens": null
+          },
+          {
+            "source": "unreported",
+            "inputTokens": null,
+            "outputTokens": null,
+            "totalTokens": null
+          }
+        ]
+      },
+      "actions": [
+        {
+          "timestamp": "2026-10-14T19:56:29.347Z",
+          "type": "task.start",
+          "taskId": "fdf74307-f434-49ea-8314-d5485362ab2d",
+          "executionId": "4c80c048-4cdb-4fe9-8215-fbee08233a1c",
+          "parentTaskId": "bd3d7a34-a0db-406d-82ed-023ba5a22bea",
+          "agent": "Archivo b",
+          "provider": "demo",
+          "model": "fixture"
+        },
+        {
+          "timestamp": "2026-10-14T19:56:29.364Z",
+          "type": "model.start",
+          "taskId": "fdf74307-f434-49ea-8314-d5485362ab2d",
+          "executionId": "4c80c048-4cdb-4fe9-8215-fbee08233a1c",
+          "parentTaskId": "bd3d7a34-a0db-406d-82ed-023ba5a22bea",
+          "agent": "Archivo b",
+          "provider": "demo",
+          "model": "fixture"
+        },
+        {
+          "timestamp": "2026-10-14T19:56:29.371Z",
+          "type": "model.attempt",
+          "taskId": "fdf74307-f434-49ea-8314-d5485362ab2d",
+          "executionId": "4c80c048-4cdb-4fe9-8215-fbee08233a1c",
+          "parentTaskId": "bd3d7a34-a0db-406d-82ed-023ba5a22bea",
+          "agent": "Archivo b",
+          "provider": "demo",
+          "model": "fixture",
+          "attempt": 3
+        },
+        {
+          "timestamp": "2026-10-14T19:56:29.400Z",
+          "type": "model.end",
+          "taskId": "fdf74307-f434-49ea-8314-d5485362ab2d",
+          "executionId": "4c80c048-4cdb-4fe9-8215-fbee08233a1c",
+          "parentTaskId": "bd3d7a34-a0db-406d-82ed-023ba5a22bea",
+          "agent": "Archivo b",
+          "provider": "demo",
+          "model": "fixture",
+          "durationMs": 35.76660000000038,
+          "usage": {
+            "source": "unreported",
+            "inputTokens": null,
+            "outputTokens": null,
+            "totalTokens": null
+          }
+        },
+        {
+          "timestamp": "2026-10-14T19:56:29.453Z",
+          "type": "tool.start",
+          "taskId": "fdf74307-f434-49ea-8314-d5485362ab2d",
+          "executionId": "4c80c048-4cdb-4fe9-8215-fbee08233a1c",
+          "parentTaskId": "bd3d7a34-a0db-406d-82ed-023ba5a22bea",
+          "agent": "Archivo b",
+          "provider": "demo",
+          "model": "fixture",
+          "actionId": "bdcd22d8-aede-4371-8b40-120897082116",
+          "tool": "create_text_file",
+          "arguments": {
+            "name": "b-536d0f13-6dce-4a18-9a7f-941b7e469043.txt",
+            "text": "Segundo trabajo independiente."
+          }
+        },
+        {
+          "timestamp": "2026-10-14T19:56:29.504Z",
+          "type": "tool.end",
+          "taskId": "fdf74307-f434-49ea-8314-d5485362ab2d",
+          "executionId": "4c80c048-4cdb-4fe9-8215-fbee08233a1c",
+          "parentTaskId": "bd3d7a34-a0db-406d-82ed-023ba5a22bea",
+          "agent": "Archivo b",
+          "provider": "demo",
+          "model": "fixture",
+          "actionId": "bdcd22d8-aede-4371-8b40-120897082116",
+          "tool": "create_text_file",
+          "result": {
+            "name": "b-536d0f13-6dce-4a18-9a7f-941b7e469043.txt",
+            "bytes": 30
+          }
+        },
+        {
+          "timestamp": "2026-10-14T19:56:29.516Z",
+          "type": "model.start",
+          "taskId": "fdf74307-f434-49ea-8314-d5485362ab2d",
+          "executionId": "4c80c048-4cdb-4fe9-8215-fbee08233a1c",
+          "parentTaskId": "bd3d7a34-a0db-406d-82ed-023ba5a22bea",
+          "agent": "Archivo b",
+          "provider": "demo",
+          "model": "fixture"
+        },
+        {
+          "timestamp": "2026-10-14T19:56:29.559Z",
+          "type": "model.attempt",
+          "taskId": "fdf74307-f434-49ea-8314-d5485362ab2d",
+          "executionId": "4c80c048-4cdb-4fe9-8215-fbee08233a1c",
+          "parentTaskId": "bd3d7a34-a0db-406d-82ed-023ba5a22bea",
+          "agent": "Archivo b",
+          "provider": "demo",
+          "model": "fixture",
+          "attempt": 5
+        },
+        {
+          "timestamp": "2026-10-14T19:56:29.589Z",
+          "type": "model.end",
+          "taskId": "fdf74307-f434-49ea-8314-d5485362ab2d",
+          "executionId": "4c80c048-4cdb-4fe9-8215-fbee08233a1c",
+          "parentTaskId": "bd3d7a34-a0db-406d-82ed-023ba5a22bea",
+          "agent": "Archivo b",
+          "provider": "demo",
+          "model": "fixture",
+          "durationMs": 72.80970000000025,
+          "usage": {
+            "source": "unreported",
+            "inputTokens": null,
+            "outputTokens": null,
+            "totalTokens": null
+          }
+        },
+        {
+          "timestamp": "2026-10-14T19:56:29.602Z",
+          "type": "task.end",
+          "taskId": "fdf74307-f434-49ea-8314-d5485362ab2d",
+          "executionId": "4c80c048-4cdb-4fe9-8215-fbee08233a1c",
+          "parentTaskId": "bd3d7a34-a0db-406d-82ed-023ba5a22bea",
+          "agent": "Archivo b",
+          "provider": "demo",
+          "model": "fixture",
+          "durationMs": 254.68190000000004,
+          "result": "Segundo trabajo independiente.",
+          "usage": {
+            "requests": 2,
+            "inputTokens": null,
+            "outputTokens": null,
+            "totalTokens": null,
+            "calls": [
+              {
+                "source": "unreported",
+                "inputTokens": null,
+                "outputTokens": null,
+                "totalTokens": null
+              },
+              {
+                "source": "unreported",
+                "inputTokens": null,
+                "outputTokens": null,
+                "totalTokens": null
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "taskId": "d3563976-9caf-482f-bafe-26c33aafbae6",
+      "status": "completed",
+      "output": "{\"output\":\"Primer trabajo independiente.\\nSegundo trabajo independiente.\",\"assessments\":[{\"taskId\":\"a\",\"status\":\"accepted\",\"reason\":\"Herramienta completada y contenido exacto.\"},{\"taskId\":\"b\",\"status\":\"accepted\",\"reason\":\"Herramienta completada y contenido exacto.\"}]}",
+      "usage": {
+        "requests": 1,
+        "inputTokens": null,
+        "outputTokens": null,
+        "totalTokens": null,
+        "calls": [
+          {
+            "source": "unreported",
+            "inputTokens": null,
+            "outputTokens": null,
+            "totalTokens": null
+          }
+        ]
+      },
+      "actions": [
+        {
+          "timestamp": "2026-10-14T19:56:29.635Z",
+          "type": "task.start",
+          "taskId": "d3563976-9caf-482f-bafe-26c33aafbae6",
+          "executionId": "4c80c048-4cdb-4fe9-8215-fbee08233a1c",
+          "parentTaskId": "bd3d7a34-a0db-406d-82ed-023ba5a22bea",
+          "agent": "Coordinador",
+          "provider": "demo",
+          "model": "fixture"
+        },
+        {
+          "timestamp": "2026-10-14T19:56:29.654Z",
+          "type": "model.start",
+          "taskId": "d3563976-9caf-482f-bafe-26c33aafbae6",
+          "executionId": "4c80c048-4cdb-4fe9-8215-fbee08233a1c",
+          "parentTaskId": "bd3d7a34-a0db-406d-82ed-023ba5a22bea",
+          "agent": "Coordinador",
+          "provider": "demo",
+          "model": "fixture"
+        },
+        {
+          "timestamp": "2026-10-14T19:56:29.660Z",
+          "type": "model.attempt",
+          "taskId": "d3563976-9caf-482f-bafe-26c33aafbae6",
+          "executionId": "4c80c048-4cdb-4fe9-8215-fbee08233a1c",
+          "parentTaskId": "bd3d7a34-a0db-406d-82ed-023ba5a22bea",
+          "agent": "Coordinador",
+          "provider": "demo",
+          "model": "fixture",
+          "attempt": 6
+        },
+        {
+          "timestamp": "2026-10-14T19:56:29.678Z",
+          "type": "model.end",
+          "taskId": "d3563976-9caf-482f-bafe-26c33aafbae6",
+          "executionId": "4c80c048-4cdb-4fe9-8215-fbee08233a1c",
+          "parentTaskId": "bd3d7a34-a0db-406d-82ed-023ba5a22bea",
+          "agent": "Coordinador",
+          "provider": "demo",
+          "model": "fixture",
+          "durationMs": 23.171000000000276,
+          "usage": {
+            "source": "unreported",
+            "inputTokens": null,
+            "outputTokens": null,
+            "totalTokens": null
+          }
+        },
+        {
+          "timestamp": "2026-10-14T19:56:29.694Z",
+          "type": "task.end",
+          "taskId": "d3563976-9caf-482f-bafe-26c33aafbae6",
+          "executionId": "4c80c048-4cdb-4fe9-8215-fbee08233a1c",
+          "parentTaskId": "bd3d7a34-a0db-406d-82ed-023ba5a22bea",
+          "agent": "Coordinador",
+          "provider": "demo",
+          "model": "fixture",
+          "durationMs": 59.670500000000175,
+          "result": "{\"output\":\"Primer trabajo independiente.\\nSegundo trabajo independiente.\",\"assessments\":[{\"taskId\":\"a\",\"status\":\"accepted\",\"reason\":\"Herramienta completada y contenido exacto.\"},{\"taskId\":\"b\",\"status\":\"accepted\",\"reason\":\"Herramienta completada y contenido exacto.\"}]}",
+          "usage": {
+            "requests": 1,
+            "inputTokens": null,
+            "outputTokens": null,
+            "totalTokens": null,
+            "calls": [
+              {
+                "source": "unreported",
+                "inputTokens": null,
+                "outputTokens": null,
+                "totalTokens": null
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "timestamp": "2026-10-14T19:56:29.245Z",
+      "type": "execution.start",
+      "executionId": "4c80c048-4cdb-4fe9-8215-fbee08233a1c",
+      "parentTaskId": "bd3d7a34-a0db-406d-82ed-023ba5a22bea",
+      "maxCalls": 6,
+      "timeoutMs": null,
+      "maxConcurrency": 2,
+      "maxDepth": 1
+    },
+    {
+      "timestamp": "2026-10-14T19:56:29.334Z",
+      "type": "execution.plan",
+      "executionId": "4c80c048-4cdb-4fe9-8215-fbee08233a1c",
+      "parentTaskId": "bd3d7a34-a0db-406d-82ed-023ba5a22bea",
+      "plan": {
+        "mode": "parallel",
+        "reason": "Dos archivos distintos e independientes.",
+        "tasks": [
+          {
+            "id": "a",
+            "agent": "a",
+            "input": "Crea a-536d0f13-6dce-4a18-9a7f-941b7e469043.txt con el contenido exacto Primer trabajo independiente.. Devuelve ese contenido.",
+            "rigor": "simple",
+            "dependsOn": [],
+            "criteria": [
+              "Crear a-536d0f13-6dce-4a18-9a7f-941b7e469043.txt con el texto Primer trabajo independiente."
+            ]
+          },
+          {
+            "id": "b",
+            "agent": "b",
+            "input": "Crea b-536d0f13-6dce-4a18-9a7f-941b7e469043.txt con el contenido exacto Segundo trabajo independiente.. Devuelve ese contenido.",
+            "rigor": "simple",
+            "dependsOn": [],
+            "criteria": [
+              "Crear b-536d0f13-6dce-4a18-9a7f-941b7e469043.txt con el texto Segundo trabajo independiente."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "timestamp": "2026-10-14T19:56:29.338Z",
+      "type": "model.selected",
+      "executionId": "4c80c048-4cdb-4fe9-8215-fbee08233a1c",
+      "parentTaskId": "bd3d7a34-a0db-406d-82ed-023ba5a22bea",
+      "subtaskId": "a",
+      "selection": {
+        "provider": "demo",
+        "model": "fixture"
+      },
+      "rigor": "simple",
+      "reason": "Candidato suficiente según perfil y preferencia económica configurada."
+    },
+    {
+      "timestamp": "2026-10-14T19:56:29.338Z",
+      "type": "model.selected",
+      "executionId": "4c80c048-4cdb-4fe9-8215-fbee08233a1c",
+      "parentTaskId": "bd3d7a34-a0db-406d-82ed-023ba5a22bea",
+      "subtaskId": "b",
+      "selection": {
+        "provider": "demo",
+        "model": "fixture"
+      },
+      "rigor": "simple",
+      "reason": "Candidato suficiente según perfil y preferencia económica configurada."
+    },
+    {
+      "timestamp": "2026-10-14T19:56:29.340Z",
+      "type": "delegation.start",
+      "executionId": "4c80c048-4cdb-4fe9-8215-fbee08233a1c",
+      "parentTaskId": "bd3d7a34-a0db-406d-82ed-023ba5a22bea",
+      "agent": "a",
+      "subtaskId": "a"
+    },
+    {
+      "timestamp": "2026-10-14T19:56:29.342Z",
+      "type": "delegation.start",
+      "executionId": "4c80c048-4cdb-4fe9-8215-fbee08233a1c",
+      "parentTaskId": "bd3d7a34-a0db-406d-82ed-023ba5a22bea",
+      "agent": "b",
+      "subtaskId": "b"
+    },
+    {
+      "timestamp": "2026-10-14T19:56:29.591Z",
+      "type": "delegation.end",
+      "taskId": "926f968e-1aae-4351-b13c-c09e77f097f3",
+      "executionId": "4c80c048-4cdb-4fe9-8215-fbee08233a1c",
+      "parentTaskId": "bd3d7a34-a0db-406d-82ed-023ba5a22bea",
+      "subtaskId": "a",
+      "status": "completed"
+    },
+    {
+      "timestamp": "2026-10-14T19:56:29.620Z",
+      "type": "delegation.end",
+      "taskId": "fdf74307-f434-49ea-8314-d5485362ab2d",
+      "executionId": "4c80c048-4cdb-4fe9-8215-fbee08233a1c",
+      "parentTaskId": "bd3d7a34-a0db-406d-82ed-023ba5a22bea",
+      "subtaskId": "b",
+      "status": "completed"
+    },
+    {
+      "timestamp": "2026-10-14T19:56:29.719Z",
+      "type": "quality.review",
+      "executionId": "4c80c048-4cdb-4fe9-8215-fbee08233a1c",
+      "parentTaskId": "bd3d7a34-a0db-406d-82ed-023ba5a22bea",
+      "review": {
+        "output": "Primer trabajo independiente.\nSegundo trabajo independiente.",
+        "assessments": [
+          {
+            "taskId": "a",
+            "status": "accepted",
+            "reason": "Herramienta completada y contenido exacto."
+          },
+          {
+            "taskId": "b",
+            "status": "accepted",
+            "reason": "Herramienta completada y contenido exacto."
+          }
+        ]
+      }
+    },
+    {
+      "timestamp": "2026-10-14T19:56:29.736Z",
+      "type": "execution.end",
+      "executionId": "4c80c048-4cdb-4fe9-8215-fbee08233a1c",
+      "parentTaskId": "bd3d7a34-a0db-406d-82ed-023ba5a22bea",
+      "attempts": 6,
+      "usage": {
+        "requests": 6,
+        "inputTokens": null,
+        "outputTokens": null,
+        "totalTokens": null,
+        "unreportedAttempts": 0,
+        "calls": [
+          {
+            "source": "unreported",
+            "inputTokens": null,
+            "outputTokens": null,
+            "totalTokens": null
+          },
+          {
+            "source": "unreported",
+            "inputTokens": null,
+            "outputTokens": null,
+            "totalTokens": null
+          },
+          {
+            "source": "unreported",
+            "inputTokens": null,
+            "outputTokens": null,
+            "totalTokens": null
+          },
+          {
+            "source": "unreported",
+            "inputTokens": null,
+            "outputTokens": null,
+            "totalTokens": null
+          },
+          {
+            "source": "unreported",
+            "inputTokens": null,
+            "outputTokens": null,
+            "totalTokens": null
+          },
+          {
+            "source": "unreported",
+            "inputTokens": null,
+            "outputTokens": null,
+            "totalTokens": null
+          }
+        ]
+      }
+    }
+  ]
+}

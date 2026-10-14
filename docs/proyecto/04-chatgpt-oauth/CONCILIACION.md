@@ -3,6 +3,8 @@
 **Estado:** borrador-corte
 **Spec:** [ESPECIFICACION.md](../ESPECIFICACION.md) §§7–10.
 
+**Nota de corte — 2026-10-14:** este borrador se conserva como referencia histórica. El usuario adelantó OAuth a la etapa 02 para uso personal local; el alcance vigente y sus criterios están en [02-multiproveedor/CONCILIACION.md](../02-multiproveedor/CONCILIACION.md). No se implementa ni contabiliza una segunda integración en 04.
+
 ## Resultado observable
 
 Una aplicación local elegible inicia sesión mediante OAuth oficial y ejecuta tareas con el plan autorizado de ChatGPT a través del mismo contrato de modelos.

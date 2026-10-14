@@ -145,13 +145,30 @@ export function createGeminiProvider({ apiKey, client } = {}) {
   if (!client && !apiKey) throw new Error('Falta la credencial de Gemini.');
   const api = client ?? new GoogleGenAI({ apiKey, httpOptions: { retryOptions: { attempts: 1 } } });
   return Object.freeze({
+    async listModels() {
+      const catalog = await api.models.list();
+      const models = [];
+      for await (const item of catalog) models.push({ model: item.name?.replace(/^models\//, ''), displayName: item.displayName, supportedActions: item.supportedActions ?? [] });
+      return models;
+    },
     getModel(name) {
       if (typeof name !== 'string' || !name.trim()) throw new Error('Falta el nombre del modelo Gemini.');
       return {
         name,
         async getResponse(request) {
           request.signal?.throwIfAborted();
-          const response = await api.models.generateContent(toGeminiRequest(name, request));
+          const translated = toGeminiRequest(name, request);
+          const controller = new AbortController();
+          const timer = request.gorvetTransport ? setTimeout(() => controller.abort(), request.gorvetTransport.requestTimeoutMs) : undefined;
+          if (request.gorvetTransport) translated.config.abortSignal = request.signal ? AbortSignal.any([request.signal, controller.signal]) : controller.signal;
+          let response;
+          try { response = await api.models.generateContent(translated); }
+          catch (error) {
+            request.signal?.throwIfAborted();
+            if (controller.signal.aborted) throw Object.assign(new Error('Gemini superó el tiempo de espera de la solicitud.'), { code: 'REQUEST_TIMEOUT' });
+            if (request.gorvetTransport && error?.name === 'TypeError') throw Object.assign(new Error('No se pudo contactar con Gemini.'), { code: 'PROVIDER_NETWORK_ERROR' });
+            throw error;
+          } finally { clearTimeout(timer); }
           try { request.signal?.throwIfAborted(); }
           catch (error) {
             const failure = new Error(error?.message ?? 'La solicitud fue cancelada.');

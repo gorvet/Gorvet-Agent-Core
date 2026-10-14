@@ -1,0 +1,72 @@
+{
+  "mode": "chatgpt real",
+  "verified": false,
+  "file": "prueba-310d7d5b-5b0d-4d4e-ab55-14b722f347b3.txt",
+  "taskId": "36409f6b-e38e-43d0-9f78-37d66042ab22",
+  "status": "failed",
+  "error": {
+    "name": "Error",
+    "code": "INVALID_STREAM",
+    "message": "ChatGPT no devolvió un stream SSE."
+  },
+  "usage": {
+    "requests": 0,
+    "inputTokens": null,
+    "outputTokens": null,
+    "totalTokens": null,
+    "calls": []
+  },
+  "actions": [
+    {
+      "timestamp": "2026-10-14T18:45:14.172Z",
+      "type": "task.start",
+      "taskId": "36409f6b-e38e-43d0-9f78-37d66042ab22",
+      "agent": "Agente de texto",
+      "provider": "chatgpt",
+      "model": "gpt-6-luna"
+    },
+    {
+      "timestamp": "2026-10-14T18:45:14.234Z",
+      "type": "model.start",
+      "taskId": "36409f6b-e38e-43d0-9f78-37d66042ab22",
+      "agent": "Agente de texto",
+      "provider": "chatgpt",
+      "model": "gpt-6-luna"
+    },
+    {
+      "timestamp": "2026-10-14T18:45:20.534Z",
+      "type": "model.error",
+      "taskId": "36409f6b-e38e-43d0-9f78-37d66042ab22",
+      "agent": "Agente de texto",
+      "provider": "chatgpt",
+      "model": "gpt-6-luna",
+      "durationMs": 6299.362799999999,
+      "error": {
+        "name": "Error",
+        "code": "INVALID_STREAM",
+        "message": "ChatGPT no devolvió un stream SSE."
+      }
+    },
+    {
+      "timestamp": "2026-10-14T18:45:20.543Z",
+      "type": "task.error",
+      "taskId": "36409f6b-e38e-43d0-9f78-37d66042ab22",
+      "agent": "Agente de texto",
+      "provider": "chatgpt",
+      "model": "gpt-6-luna",
+      "durationMs": 6370.946,
+      "error": {
+        "name": "Error",
+        "code": "INVALID_STREAM",
+        "message": "ChatGPT no devolvió un stream SSE."
+      },
+      "usage": {
+        "requests": 0,
+        "inputTokens": null,
+        "outputTokens": null,
+        "totalTokens": null,
+        "calls": []
+      }
+    }
+  ]
+}

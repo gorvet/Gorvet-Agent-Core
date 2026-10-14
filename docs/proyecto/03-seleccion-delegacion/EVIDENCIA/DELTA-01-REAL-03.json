@@ -1,0 +1,1214 @@
+{
+  "demo": false,
+  "verified": true,
+  "overlapped": true,
+  "artifacts": [
+    {
+      "id": "a",
+      "name": "a-550d086b-54dd-45bd-8ecf-bdaf79bd5a43.txt",
+      "text": "Primer trabajo independiente.",
+      "matches": true
+    },
+    {
+      "id": "b",
+      "name": "b-550d086b-54dd-45bd-8ecf-bdaf79bd5a43.txt",
+      "text": "Segundo trabajo independiente.",
+      "matches": true
+    }
+  ],
+  "executionId": "683ac58b-4c8b-4058-9965-4353fe9b27fb",
+  "status": "completed",
+  "output": "Primer trabajo independiente.\nSegundo trabajo independiente.",
+  "plan": {
+    "mode": "parallel",
+    "reason": "Son dos trabajos explícitamente independientes; se asigna uno a cada agente, sin dependencias.",
+    "tasks": [
+      {
+        "id": "crear-primer-archivo",
+        "agent": "a",
+        "input": "Usa create_text_file una sola vez para crear a-550d086b-54dd-45bd-8ecf-bdaf79bd5a43.txt con el texto exacto: \"Primer trabajo independiente.\" Devuelve solo el contenido exacto del archivo.",
+        "rigor": "simple",
+        "dependsOn": [],
+        "criteria": [
+          "Crea el archivo indicado con el texto exacto, sin añadir ni omitir caracteres.",
+          "Devuelve solo el contenido exacto del archivo."
+        ]
+      },
+      {
+        "id": "crear-segundo-archivo",
+        "agent": "b",
+        "input": "Usa create_text_file una sola vez para crear b-550d086b-54dd-45bd-8ecf-bdaf79bd5a43.txt con el texto exacto: \"Segundo trabajo independiente.\" Devuelve solo el contenido exacto del archivo.",
+        "rigor": "simple",
+        "dependsOn": [],
+        "criteria": [
+          "Crea el archivo indicado con el texto exacto, sin añadir ni omitir caracteres.",
+          "Devuelve solo el contenido exacto del archivo."
+        ]
+      }
+    ]
+  },
+  "tasks": [
+    {
+      "id": "crear-segundo-archivo",
+      "agent": "b",
+      "selection": {
+        "provider": "chatgpt",
+        "model": "gpt-6-luna"
+      },
+      "modelsUsed": [
+        {
+          "provider": "chatgpt",
+          "model": "gpt-6-luna"
+        }
+      ],
+      "status": "completed",
+      "started": "2026-10-14T20:30:53.056Z",
+      "ended": "2026-10-14T20:31:16.797Z",
+      "result": {
+        "taskId": "d269c930-600c-46bb-95a1-f8b48208e0f9",
+        "status": "completed",
+        "output": "Segundo trabajo independiente.",
+        "usage": {
+          "requests": 2,
+          "inputTokens": 435,
+          "outputTokens": 58,
+          "totalTokens": 493,
+          "calls": [
+            {
+              "source": "chatgpt",
+              "inputTokens": 170,
+              "outputTokens": 50,
+              "totalTokens": 220
+            },
+            {
+              "source": "chatgpt",
+              "inputTokens": 265,
+              "outputTokens": 8,
+              "totalTokens": 273
+            }
+          ]
+        },
+        "actions": [
+          {
+            "timestamp": "2026-10-14T20:30:53.058Z",
+            "type": "task.start",
+            "taskId": "d269c930-600c-46bb-95a1-f8b48208e0f9",
+            "executionId": "683ac58b-4c8b-4058-9965-4353fe9b27fb",
+            "parentTaskId": "2c63a8ff-e7b3-43d1-8519-c773e5e02681",
+            "agent": "Archivo b",
+            "provider": "chatgpt",
+            "model": "gpt-6-luna"
+          },
+          {
+            "timestamp": "2026-10-14T20:30:53.063Z",
+            "type": "model.start",
+            "taskId": "d269c930-600c-46bb-95a1-f8b48208e0f9",
+            "executionId": "683ac58b-4c8b-4058-9965-4353fe9b27fb",
+            "parentTaskId": "2c63a8ff-e7b3-43d1-8519-c773e5e02681",
+            "agent": "Archivo b",
+            "provider": "chatgpt",
+            "model": "gpt-6-luna"
+          },
+          {
+            "timestamp": "2026-10-14T20:30:53.065Z",
+            "type": "model.attempt",
+            "taskId": "d269c930-600c-46bb-95a1-f8b48208e0f9",
+            "executionId": "683ac58b-4c8b-4058-9965-4353fe9b27fb",
+            "parentTaskId": "2c63a8ff-e7b3-43d1-8519-c773e5e02681",
+            "agent": "Archivo b",
+            "provider": "chatgpt",
+            "model": "gpt-6-luna",
+            "attempt": 3
+          },
+          {
+            "timestamp": "2026-10-14T20:31:03.674Z",
+            "type": "model.end",
+            "taskId": "d269c930-600c-46bb-95a1-f8b48208e0f9",
+            "executionId": "683ac58b-4c8b-4058-9965-4353fe9b27fb",
+            "parentTaskId": "2c63a8ff-e7b3-43d1-8519-c773e5e02681",
+            "agent": "Archivo b",
+            "provider": "chatgpt",
+            "model": "gpt-6-luna",
+            "durationMs": 10610.5723,
+            "usage": {
+              "source": "chatgpt",
+              "inputTokens": 170,
+              "outputTokens": 50,
+              "totalTokens": 220
+            }
+          },
+          {
+            "timestamp": "2026-10-14T20:31:03.690Z",
+            "type": "tool.start",
+            "taskId": "d269c930-600c-46bb-95a1-f8b48208e0f9",
+            "executionId": "683ac58b-4c8b-4058-9965-4353fe9b27fb",
+            "parentTaskId": "2c63a8ff-e7b3-43d1-8519-c773e5e02681",
+            "agent": "Archivo b",
+            "provider": "chatgpt",
+            "model": "gpt-6-luna",
+            "actionId": "d389c494-ad4a-42c2-bce6-cdbacf36bad5",
+            "tool": "create_text_file",
+            "arguments": {
+              "name": "b-550d086b-54dd-45bd-8ecf-bdaf79bd5a43.txt",
+              "text": "Segundo trabajo independiente."
+            }
+          },
+          {
+            "timestamp": "2026-10-14T20:31:03.694Z",
+            "type": "tool.end",
+            "taskId": "d269c930-600c-46bb-95a1-f8b48208e0f9",
+            "executionId": "683ac58b-4c8b-4058-9965-4353fe9b27fb",
+            "parentTaskId": "2c63a8ff-e7b3-43d1-8519-c773e5e02681",
+            "agent": "Archivo b",
+            "provider": "chatgpt",
+            "model": "gpt-6-luna",
+            "actionId": "d389c494-ad4a-42c2-bce6-cdbacf36bad5",
+            "tool": "create_text_file",
+            "result": {
+              "name": "b-550d086b-54dd-45bd-8ecf-bdaf79bd5a43.txt",
+              "bytes": 30
+            }
+          },
+          {
+            "timestamp": "2026-10-14T20:31:03.699Z",
+            "type": "model.start",
+            "taskId": "d269c930-600c-46bb-95a1-f8b48208e0f9",
+            "executionId": "683ac58b-4c8b-4058-9965-4353fe9b27fb",
+            "parentTaskId": "2c63a8ff-e7b3-43d1-8519-c773e5e02681",
+            "agent": "Archivo b",
+            "provider": "chatgpt",
+            "model": "gpt-6-luna"
+          },
+          {
+            "timestamp": "2026-10-14T20:31:03.700Z",
+            "type": "model.attempt",
+            "taskId": "d269c930-600c-46bb-95a1-f8b48208e0f9",
+            "executionId": "683ac58b-4c8b-4058-9965-4353fe9b27fb",
+            "parentTaskId": "2c63a8ff-e7b3-43d1-8519-c773e5e02681",
+            "agent": "Archivo b",
+            "provider": "chatgpt",
+            "model": "gpt-6-luna",
+            "attempt": 4
+          },
+          {
+            "timestamp": "2026-10-14T20:31:16.793Z",
+            "type": "model.end",
+            "taskId": "d269c930-600c-46bb-95a1-f8b48208e0f9",
+            "executionId": "683ac58b-4c8b-4058-9965-4353fe9b27fb",
+            "parentTaskId": "2c63a8ff-e7b3-43d1-8519-c773e5e02681",
+            "agent": "Archivo b",
+            "provider": "chatgpt",
+            "model": "gpt-6-luna",
+            "durationMs": 13093.699799999999,
+            "usage": {
+              "source": "chatgpt",
+              "inputTokens": 265,
+              "outputTokens": 8,
+              "totalTokens": 273
+            }
+          },
+          {
+            "timestamp": "2026-10-14T20:31:16.796Z",
+            "type": "task.end",
+            "taskId": "d269c930-600c-46bb-95a1-f8b48208e0f9",
+            "executionId": "683ac58b-4c8b-4058-9965-4353fe9b27fb",
+            "parentTaskId": "2c63a8ff-e7b3-43d1-8519-c773e5e02681",
+            "agent": "Archivo b",
+            "provider": "chatgpt",
+            "model": "gpt-6-luna",
+            "durationMs": 23738.669499999996,
+            "result": "Segundo trabajo independiente.",
+            "usage": {
+              "requests": 2,
+              "inputTokens": 435,
+              "outputTokens": 58,
+              "totalTokens": 493,
+              "calls": [
+                {
+                  "source": "chatgpt",
+                  "inputTokens": 170,
+                  "outputTokens": 50,
+                  "totalTokens": 220
+                },
+                {
+                  "source": "chatgpt",
+                  "inputTokens": 265,
+                  "outputTokens": 8,
+                  "totalTokens": 273
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "improvements": 0
+    },
+    {
+      "id": "crear-primer-archivo",
+      "agent": "a",
+      "selection": {
+        "provider": "chatgpt",
+        "model": "gpt-6-luna"
+      },
+      "modelsUsed": [
+        {
+          "provider": "chatgpt",
+          "model": "gpt-6-luna"
+        }
+      ],
+      "status": "completed",
+      "started": "2026-10-14T20:30:53.055Z",
+      "ended": "2026-10-14T20:31:20.986Z",
+      "result": {
+        "taskId": "69674e94-3c95-4d21-9b21-f59ab40024a6",
+        "status": "completed",
+        "output": "Primer trabajo independiente.",
+        "usage": {
+          "requests": 2,
+          "inputTokens": 435,
+          "outputTokens": 58,
+          "totalTokens": 493,
+          "calls": [
+            {
+              "source": "chatgpt",
+              "inputTokens": 170,
+              "outputTokens": 50,
+              "totalTokens": 220
+            },
+            {
+              "source": "chatgpt",
+              "inputTokens": 265,
+              "outputTokens": 8,
+              "totalTokens": 273
+            }
+          ]
+        },
+        "actions": [
+          {
+            "timestamp": "2026-10-14T20:30:53.057Z",
+            "type": "task.start",
+            "taskId": "69674e94-3c95-4d21-9b21-f59ab40024a6",
+            "executionId": "683ac58b-4c8b-4058-9965-4353fe9b27fb",
+            "parentTaskId": "2c63a8ff-e7b3-43d1-8519-c773e5e02681",
+            "agent": "Archivo a",
+            "provider": "chatgpt",
+            "model": "gpt-6-luna"
+          },
+          {
+            "timestamp": "2026-10-14T20:30:53.061Z",
+            "type": "model.start",
+            "taskId": "69674e94-3c95-4d21-9b21-f59ab40024a6",
+            "executionId": "683ac58b-4c8b-4058-9965-4353fe9b27fb",
+            "parentTaskId": "2c63a8ff-e7b3-43d1-8519-c773e5e02681",
+            "agent": "Archivo a",
+            "provider": "chatgpt",
+            "model": "gpt-6-luna"
+          },
+          {
+            "timestamp": "2026-10-14T20:30:53.065Z",
+            "type": "model.attempt",
+            "taskId": "69674e94-3c95-4d21-9b21-f59ab40024a6",
+            "executionId": "683ac58b-4c8b-4058-9965-4353fe9b27fb",
+            "parentTaskId": "2c63a8ff-e7b3-43d1-8519-c773e5e02681",
+            "agent": "Archivo a",
+            "provider": "chatgpt",
+            "model": "gpt-6-luna",
+            "attempt": 2
+          },
+          {
+            "timestamp": "2026-10-14T20:31:04.288Z",
+            "type": "model.end",
+            "taskId": "69674e94-3c95-4d21-9b21-f59ab40024a6",
+            "executionId": "683ac58b-4c8b-4058-9965-4353fe9b27fb",
+            "parentTaskId": "2c63a8ff-e7b3-43d1-8519-c773e5e02681",
+            "agent": "Archivo a",
+            "provider": "chatgpt",
+            "model": "gpt-6-luna",
+            "durationMs": 11227.302499999998,
+            "usage": {
+              "source": "chatgpt",
+              "inputTokens": 170,
+              "outputTokens": 50,
+              "totalTokens": 220
+            }
+          },
+          {
+            "timestamp": "2026-10-14T20:31:04.293Z",
+            "type": "tool.start",
+            "taskId": "69674e94-3c95-4d21-9b21-f59ab40024a6",
+            "executionId": "683ac58b-4c8b-4058-9965-4353fe9b27fb",
+            "parentTaskId": "2c63a8ff-e7b3-43d1-8519-c773e5e02681",
+            "agent": "Archivo a",
+            "provider": "chatgpt",
+            "model": "gpt-6-luna",
+            "actionId": "de3c9b83-3925-46a9-b3eb-25e9a15bc40f",
+            "tool": "create_text_file",
+            "arguments": {
+              "name": "a-550d086b-54dd-45bd-8ecf-bdaf79bd5a43.txt",
+              "text": "Primer trabajo independiente."
+            }
+          },
+          {
+            "timestamp": "2026-10-14T20:31:04.310Z",
+            "type": "tool.end",
+            "taskId": "69674e94-3c95-4d21-9b21-f59ab40024a6",
+            "executionId": "683ac58b-4c8b-4058-9965-4353fe9b27fb",
+            "parentTaskId": "2c63a8ff-e7b3-43d1-8519-c773e5e02681",
+            "agent": "Archivo a",
+            "provider": "chatgpt",
+            "model": "gpt-6-luna",
+            "actionId": "de3c9b83-3925-46a9-b3eb-25e9a15bc40f",
+            "tool": "create_text_file",
+            "result": {
+              "name": "a-550d086b-54dd-45bd-8ecf-bdaf79bd5a43.txt",
+              "bytes": 29
+            }
+          },
+          {
+            "timestamp": "2026-10-14T20:31:04.312Z",
+            "type": "model.start",
+            "taskId": "69674e94-3c95-4d21-9b21-f59ab40024a6",
+            "executionId": "683ac58b-4c8b-4058-9965-4353fe9b27fb",
+            "parentTaskId": "2c63a8ff-e7b3-43d1-8519-c773e5e02681",
+            "agent": "Archivo a",
+            "provider": "chatgpt",
+            "model": "gpt-6-luna"
+          },
+          {
+            "timestamp": "2026-10-14T20:31:04.313Z",
+            "type": "model.attempt",
+            "taskId": "69674e94-3c95-4d21-9b21-f59ab40024a6",
+            "executionId": "683ac58b-4c8b-4058-9965-4353fe9b27fb",
+            "parentTaskId": "2c63a8ff-e7b3-43d1-8519-c773e5e02681",
+            "agent": "Archivo a",
+            "provider": "chatgpt",
+            "model": "gpt-6-luna",
+            "attempt": 5
+          },
+          {
+            "timestamp": "2026-10-14T20:31:20.982Z",
+            "type": "model.end",
+            "taskId": "69674e94-3c95-4d21-9b21-f59ab40024a6",
+            "executionId": "683ac58b-4c8b-4058-9965-4353fe9b27fb",
+            "parentTaskId": "2c63a8ff-e7b3-43d1-8519-c773e5e02681",
+            "agent": "Archivo a",
+            "provider": "chatgpt",
+            "model": "gpt-6-luna",
+            "durationMs": 16669.211399999997,
+            "usage": {
+              "source": "chatgpt",
+              "inputTokens": 265,
+              "outputTokens": 8,
+              "totalTokens": 273
+            }
+          },
+          {
+            "timestamp": "2026-10-14T20:31:20.985Z",
+            "type": "task.end",
+            "taskId": "69674e94-3c95-4d21-9b21-f59ab40024a6",
+            "executionId": "683ac58b-4c8b-4058-9965-4353fe9b27fb",
+            "parentTaskId": "2c63a8ff-e7b3-43d1-8519-c773e5e02681",
+            "agent": "Archivo a",
+            "provider": "chatgpt",
+            "model": "gpt-6-luna",
+            "durationMs": 27928.012899999998,
+            "result": "Primer trabajo independiente.",
+            "usage": {
+              "requests": 2,
+              "inputTokens": 435,
+              "outputTokens": 58,
+              "totalTokens": 493,
+              "calls": [
+                {
+                  "source": "chatgpt",
+                  "inputTokens": 170,
+                  "outputTokens": 50,
+                  "totalTokens": 220
+                },
+                {
+                  "source": "chatgpt",
+                  "inputTokens": 265,
+                  "outputTokens": 8,
+                  "totalTokens": 273
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "improvements": 0
+    }
+  ],
+  "questions": [],
+  "attempts": 6,
+  "usage": {
+    "requests": 6,
+    "inputTokens": 1817,
+    "outputTokens": 537,
+    "totalTokens": 2354,
+    "unreportedAttempts": 0,
+    "calls": [
+      {
+        "source": "chatgpt",
+        "inputTokens": 516,
+        "outputTokens": 346,
+        "totalTokens": 862
+      },
+      {
+        "source": "chatgpt",
+        "inputTokens": 170,
+        "outputTokens": 50,
+        "totalTokens": 220
+      },
+      {
+        "source": "chatgpt",
+        "inputTokens": 265,
+        "outputTokens": 8,
+        "totalTokens": 273
+      },
+      {
+        "source": "chatgpt",
+        "inputTokens": 170,
+        "outputTokens": 50,
+        "totalTokens": 220
+      },
+      {
+        "source": "chatgpt",
+        "inputTokens": 265,
+        "outputTokens": 8,
+        "totalTokens": 273
+      },
+      {
+        "source": "chatgpt",
+        "inputTokens": 431,
+        "outputTokens": 75,
+        "totalTokens": 506
+      }
+    ]
+  },
+  "results": [
+    {
+      "taskId": "1e3e8532-85b4-4d7d-b8a0-527b6c887499",
+      "status": "completed",
+      "output": "{\"mode\":\"parallel\",\"reason\":\"Son dos trabajos explícitamente independientes; se asigna uno a cada agente, sin dependencias.\",\"tasks\":[{\"id\":\"crear-primer-archivo\",\"agent\":\"a\",\"input\":\"Usa create_text_file una sola vez para crear a-550d086b-54dd-45bd-8ecf-bdaf79bd5a43.txt con el texto exacto: \\\"Primer trabajo independiente.\\\" Devuelve solo el contenido exacto del archivo.\",\"rigor\":\"simple\",\"dependsOn\":[],\"criteria\":[\"Crea el archivo indicado con el texto exacto, sin añadir ni omitir caracteres.\",\"Devuelve solo el contenido exacto del archivo.\"]},{\"id\":\"crear-segundo-archivo\",\"agent\":\"b\",\"input\":\"Usa create_text_file una sola vez para crear b-550d086b-54dd-45bd-8ecf-bdaf79bd5a43.txt con el texto exacto: \\\"Segundo trabajo independiente.\\\" Devuelve solo el contenido exacto del archivo.\",\"rigor\":\"simple\",\"dependsOn\":[],\"criteria\":[\"Crea el archivo indicado con el texto exacto, sin añadir ni omitir caracteres.\",\"Devuelve solo el contenido exacto del archivo.\"]}]}",
+      "usage": {
+        "requests": 1,
+        "inputTokens": 516,
+        "outputTokens": 346,
+        "totalTokens": 862,
+        "calls": [
+          {
+            "source": "chatgpt",
+            "inputTokens": 516,
+            "outputTokens": 346,
+            "totalTokens": 862
+          }
+        ]
+      },
+      "actions": [
+        {
+          "timestamp": "2026-10-14T20:30:37.518Z",
+          "type": "task.start",
+          "taskId": "1e3e8532-85b4-4d7d-b8a0-527b6c887499",
+          "executionId": "683ac58b-4c8b-4058-9965-4353fe9b27fb",
+          "parentTaskId": "2c63a8ff-e7b3-43d1-8519-c773e5e02681",
+          "agent": "Coordinador",
+          "provider": "chatgpt",
+          "model": "gpt-6-luna"
+        },
+        {
+          "timestamp": "2026-10-14T20:30:37.543Z",
+          "type": "model.start",
+          "taskId": "1e3e8532-85b4-4d7d-b8a0-527b6c887499",
+          "executionId": "683ac58b-4c8b-4058-9965-4353fe9b27fb",
+          "parentTaskId": "2c63a8ff-e7b3-43d1-8519-c773e5e02681",
+          "agent": "Coordinador",
+          "provider": "chatgpt",
+          "model": "gpt-6-luna"
+        },
+        {
+          "timestamp": "2026-10-14T20:30:37.546Z",
+          "type": "model.attempt",
+          "taskId": "1e3e8532-85b4-4d7d-b8a0-527b6c887499",
+          "executionId": "683ac58b-4c8b-4058-9965-4353fe9b27fb",
+          "parentTaskId": "2c63a8ff-e7b3-43d1-8519-c773e5e02681",
+          "agent": "Coordinador",
+          "provider": "chatgpt",
+          "model": "gpt-6-luna",
+          "attempt": 1
+        },
+        {
+          "timestamp": "2026-10-14T20:30:53.027Z",
+          "type": "model.end",
+          "taskId": "1e3e8532-85b4-4d7d-b8a0-527b6c887499",
+          "executionId": "683ac58b-4c8b-4058-9965-4353fe9b27fb",
+          "parentTaskId": "2c63a8ff-e7b3-43d1-8519-c773e5e02681",
+          "agent": "Coordinador",
+          "provider": "chatgpt",
+          "model": "gpt-6-luna",
+          "durationMs": 15483.944599999999,
+          "usage": {
+            "source": "chatgpt",
+            "inputTokens": 516,
+            "outputTokens": 346,
+            "totalTokens": 862
+          }
+        },
+        {
+          "timestamp": "2026-10-14T20:30:53.046Z",
+          "type": "task.end",
+          "taskId": "1e3e8532-85b4-4d7d-b8a0-527b6c887499",
+          "executionId": "683ac58b-4c8b-4058-9965-4353fe9b27fb",
+          "parentTaskId": "2c63a8ff-e7b3-43d1-8519-c773e5e02681",
+          "agent": "Coordinador",
+          "provider": "chatgpt",
+          "model": "gpt-6-luna",
+          "durationMs": 15528.005299999999,
+          "result": "{\"mode\":\"parallel\",\"reason\":\"Son dos trabajos explícitamente independientes; se asigna uno a cada agente, sin dependencias.\",\"tasks\":[{\"id\":\"crear-primer-archivo\",\"agent\":\"a\",\"input\":\"Usa create_text_file una sola vez para crear a-550d086b-54dd-45bd-8ecf-bdaf79bd5a43.txt con el texto exacto: \\\"Primer trabajo independiente.\\\" Devuelve solo el contenido exacto del archivo.\",\"rigor\":\"simple\",\"dependsOn\":[],\"criteria\":[\"Crea el archivo indicado con el texto exacto, sin añadir ni omitir caracteres.\",\"Devuelve solo el contenido exacto del archivo.\"]},{\"id\":\"crear-segundo-archivo\",\"agent\":\"b\",\"input\":\"Usa create_text_file una sola vez para crear b-550d086b-54dd-45bd-8ecf-bdaf79bd5a43.txt con el texto exacto: \\\"Segundo trabajo independiente.\\\" Devuelve solo el contenido exacto del archivo.\",\"rigor\":\"simple\",\"dependsOn\":[],\"criteria\":[\"Crea el archivo indicado con el texto exacto, sin añadir ni omitir caracteres.\",\"Devuelve solo el contenido exacto del archivo.\"]}]}",
+          "usage": {
+            "requests": 1,
+            "inputTokens": 516,
+            "outputTokens": 346,
+            "totalTokens": 862,
+            "calls": [
+              {
+                "source": "chatgpt",
+                "inputTokens": 516,
+                "outputTokens": 346,
+                "totalTokens": 862
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "taskId": "d269c930-600c-46bb-95a1-f8b48208e0f9",
+      "status": "completed",
+      "output": "Segundo trabajo independiente.",
+      "usage": {
+        "requests": 2,
+        "inputTokens": 435,
+        "outputTokens": 58,
+        "totalTokens": 493,
+        "calls": [
+          {
+            "source": "chatgpt",
+            "inputTokens": 170,
+            "outputTokens": 50,
+            "totalTokens": 220
+          },
+          {
+            "source": "chatgpt",
+            "inputTokens": 265,
+            "outputTokens": 8,
+            "totalTokens": 273
+          }
+        ]
+      },
+      "actions": [
+        {
+          "timestamp": "2026-10-14T20:30:53.058Z",
+          "type": "task.start",
+          "taskId": "d269c930-600c-46bb-95a1-f8b48208e0f9",
+          "executionId": "683ac58b-4c8b-4058-9965-4353fe9b27fb",
+          "parentTaskId": "2c63a8ff-e7b3-43d1-8519-c773e5e02681",
+          "agent": "Archivo b",
+          "provider": "chatgpt",
+          "model": "gpt-6-luna"
+        },
+        {
+          "timestamp": "2026-10-14T20:30:53.063Z",
+          "type": "model.start",
+          "taskId": "d269c930-600c-46bb-95a1-f8b48208e0f9",
+          "executionId": "683ac58b-4c8b-4058-9965-4353fe9b27fb",
+          "parentTaskId": "2c63a8ff-e7b3-43d1-8519-c773e5e02681",
+          "agent": "Archivo b",
+          "provider": "chatgpt",
+          "model": "gpt-6-luna"
+        },
+        {
+          "timestamp": "2026-10-14T20:30:53.065Z",
+          "type": "model.attempt",
+          "taskId": "d269c930-600c-46bb-95a1-f8b48208e0f9",
+          "executionId": "683ac58b-4c8b-4058-9965-4353fe9b27fb",
+          "parentTaskId": "2c63a8ff-e7b3-43d1-8519-c773e5e02681",
+          "agent": "Archivo b",
+          "provider": "chatgpt",
+          "model": "gpt-6-luna",
+          "attempt": 3
+        },
+        {
+          "timestamp": "2026-10-14T20:31:03.674Z",
+          "type": "model.end",
+          "taskId": "d269c930-600c-46bb-95a1-f8b48208e0f9",
+          "executionId": "683ac58b-4c8b-4058-9965-4353fe9b27fb",
+          "parentTaskId": "2c63a8ff-e7b3-43d1-8519-c773e5e02681",
+          "agent": "Archivo b",
+          "provider": "chatgpt",
+          "model": "gpt-6-luna",
+          "durationMs": 10610.5723,
+          "usage": {
+            "source": "chatgpt",
+            "inputTokens": 170,
+            "outputTokens": 50,
+            "totalTokens": 220
+          }
+        },
+        {
+          "timestamp": "2026-10-14T20:31:03.690Z",
+          "type": "tool.start",
+          "taskId": "d269c930-600c-46bb-95a1-f8b48208e0f9",
+          "executionId": "683ac58b-4c8b-4058-9965-4353fe9b27fb",
+          "parentTaskId": "2c63a8ff-e7b3-43d1-8519-c773e5e02681",
+          "agent": "Archivo b",
+          "provider": "chatgpt",
+          "model": "gpt-6-luna",
+          "actionId": "d389c494-ad4a-42c2-bce6-cdbacf36bad5",
+          "tool": "create_text_file",
+          "arguments": {
+            "name": "b-550d086b-54dd-45bd-8ecf-bdaf79bd5a43.txt",
+            "text": "Segundo trabajo independiente."
+          }
+        },
+        {
+          "timestamp": "2026-10-14T20:31:03.694Z",
+          "type": "tool.end",
+          "taskId": "d269c930-600c-46bb-95a1-f8b48208e0f9",
+          "executionId": "683ac58b-4c8b-4058-9965-4353fe9b27fb",
+          "parentTaskId": "2c63a8ff-e7b3-43d1-8519-c773e5e02681",
+          "agent": "Archivo b",
+          "provider": "chatgpt",
+          "model": "gpt-6-luna",
+          "actionId": "d389c494-ad4a-42c2-bce6-cdbacf36bad5",
+          "tool": "create_text_file",
+          "result": {
+            "name": "b-550d086b-54dd-45bd-8ecf-bdaf79bd5a43.txt",
+            "bytes": 30
+          }
+        },
+        {
+          "timestamp": "2026-10-14T20:31:03.699Z",
+          "type": "model.start",
+          "taskId": "d269c930-600c-46bb-95a1-f8b48208e0f9",
+          "executionId": "683ac58b-4c8b-4058-9965-4353fe9b27fb",
+          "parentTaskId": "2c63a8ff-e7b3-43d1-8519-c773e5e02681",
+          "agent": "Archivo b",
+          "provider": "chatgpt",
+          "model": "gpt-6-luna"
+        },
+        {
+          "timestamp": "2026-10-14T20:31:03.700Z",
+          "type": "model.attempt",
+          "taskId": "d269c930-600c-46bb-95a1-f8b48208e0f9",
+          "executionId": "683ac58b-4c8b-4058-9965-4353fe9b27fb",
+          "parentTaskId": "2c63a8ff-e7b3-43d1-8519-c773e5e02681",
+          "agent": "Archivo b",
+          "provider": "chatgpt",
+          "model": "gpt-6-luna",
+          "attempt": 4
+        },
+        {
+          "timestamp": "2026-10-14T20:31:16.793Z",
+          "type": "model.end",
+          "taskId": "d269c930-600c-46bb-95a1-f8b48208e0f9",
+          "executionId": "683ac58b-4c8b-4058-9965-4353fe9b27fb",
+          "parentTaskId": "2c63a8ff-e7b3-43d1-8519-c773e5e02681",
+          "agent": "Archivo b",
+          "provider": "chatgpt",
+          "model": "gpt-6-luna",
+          "durationMs": 13093.699799999999,
+          "usage": {
+            "source": "chatgpt",
+            "inputTokens": 265,
+            "outputTokens": 8,
+            "totalTokens": 273
+          }
+        },
+        {
+          "timestamp": "2026-10-14T20:31:16.796Z",
+          "type": "task.end",
+          "taskId": "d269c930-600c-46bb-95a1-f8b48208e0f9",
+          "executionId": "683ac58b-4c8b-4058-9965-4353fe9b27fb",
+          "parentTaskId": "2c63a8ff-e7b3-43d1-8519-c773e5e02681",
+          "agent": "Archivo b",
+          "provider": "chatgpt",
+          "model": "gpt-6-luna",
+          "durationMs": 23738.669499999996,
+          "result": "Segundo trabajo independiente.",
+          "usage": {
+            "requests": 2,
+            "inputTokens": 435,
+            "outputTokens": 58,
+            "totalTokens": 493,
+            "calls": [
+              {
+                "source": "chatgpt",
+                "inputTokens": 170,
+                "outputTokens": 50,
+                "totalTokens": 220
+              },
+              {
+                "source": "chatgpt",
+                "inputTokens": 265,
+                "outputTokens": 8,
+                "totalTokens": 273
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "taskId": "69674e94-3c95-4d21-9b21-f59ab40024a6",
+      "status": "completed",
+      "output": "Primer trabajo independiente.",
+      "usage": {
+        "requests": 2,
+        "inputTokens": 435,
+        "outputTokens": 58,
+        "totalTokens": 493,
+        "calls": [
+          {
+            "source": "chatgpt",
+            "inputTokens": 170,
+            "outputTokens": 50,
+            "totalTokens": 220
+          },
+          {
+            "source": "chatgpt",
+            "inputTokens": 265,
+            "outputTokens": 8,
+            "totalTokens": 273
+          }
+        ]
+      },
+      "actions": [
+        {
+          "timestamp": "2026-10-14T20:30:53.057Z",
+          "type": "task.start",
+          "taskId": "69674e94-3c95-4d21-9b21-f59ab40024a6",
+          "executionId": "683ac58b-4c8b-4058-9965-4353fe9b27fb",
+          "parentTaskId": "2c63a8ff-e7b3-43d1-8519-c773e5e02681",
+          "agent": "Archivo a",
+          "provider": "chatgpt",
+          "model": "gpt-6-luna"
+        },
+        {
+          "timestamp": "2026-10-14T20:30:53.061Z",
+          "type": "model.start",
+          "taskId": "69674e94-3c95-4d21-9b21-f59ab40024a6",
+          "executionId": "683ac58b-4c8b-4058-9965-4353fe9b27fb",
+          "parentTaskId": "2c63a8ff-e7b3-43d1-8519-c773e5e02681",
+          "agent": "Archivo a",
+          "provider": "chatgpt",
+          "model": "gpt-6-luna"
+        },
+        {
+          "timestamp": "2026-10-14T20:30:53.065Z",
+          "type": "model.attempt",
+          "taskId": "69674e94-3c95-4d21-9b21-f59ab40024a6",
+          "executionId": "683ac58b-4c8b-4058-9965-4353fe9b27fb",
+          "parentTaskId": "2c63a8ff-e7b3-43d1-8519-c773e5e02681",
+          "agent": "Archivo a",
+          "provider": "chatgpt",
+          "model": "gpt-6-luna",
+          "attempt": 2
+        },
+        {
+          "timestamp": "2026-10-14T20:31:04.288Z",
+          "type": "model.end",
+          "taskId": "69674e94-3c95-4d21-9b21-f59ab40024a6",
+          "executionId": "683ac58b-4c8b-4058-9965-4353fe9b27fb",
+          "parentTaskId": "2c63a8ff-e7b3-43d1-8519-c773e5e02681",
+          "agent": "Archivo a",
+          "provider": "chatgpt",
+          "model": "gpt-6-luna",
+          "durationMs": 11227.302499999998,
+          "usage": {
+            "source": "chatgpt",
+            "inputTokens": 170,
+            "outputTokens": 50,
+            "totalTokens": 220
+          }
+        },
+        {
+          "timestamp": "2026-10-14T20:31:04.293Z",
+          "type": "tool.start",
+          "taskId": "69674e94-3c95-4d21-9b21-f59ab40024a6",
+          "executionId": "683ac58b-4c8b-4058-9965-4353fe9b27fb",
+          "parentTaskId": "2c63a8ff-e7b3-43d1-8519-c773e5e02681",
+          "agent": "Archivo a",
+          "provider": "chatgpt",
+          "model": "gpt-6-luna",
+          "actionId": "de3c9b83-3925-46a9-b3eb-25e9a15bc40f",
+          "tool": "create_text_file",
+          "arguments": {
+            "name": "a-550d086b-54dd-45bd-8ecf-bdaf79bd5a43.txt",
+            "text": "Primer trabajo independiente."
+          }
+        },
+        {
+          "timestamp": "2026-10-14T20:31:04.310Z",
+          "type": "tool.end",
+          "taskId": "69674e94-3c95-4d21-9b21-f59ab40024a6",
+          "executionId": "683ac58b-4c8b-4058-9965-4353fe9b27fb",
+          "parentTaskId": "2c63a8ff-e7b3-43d1-8519-c773e5e02681",
+          "agent": "Archivo a",
+          "provider": "chatgpt",
+          "model": "gpt-6-luna",
+          "actionId": "de3c9b83-3925-46a9-b3eb-25e9a15bc40f",
+          "tool": "create_text_file",
+          "result": {
+            "name": "a-550d086b-54dd-45bd-8ecf-bdaf79bd5a43.txt",
+            "bytes": 29
+          }
+        },
+        {
+          "timestamp": "2026-10-14T20:31:04.312Z",
+          "type": "model.start",
+          "taskId": "69674e94-3c95-4d21-9b21-f59ab40024a6",
+          "executionId": "683ac58b-4c8b-4058-9965-4353fe9b27fb",
+          "parentTaskId": "2c63a8ff-e7b3-43d1-8519-c773e5e02681",
+          "agent": "Archivo a",
+          "provider": "chatgpt",
+          "model": "gpt-6-luna"
+        },
+        {
+          "timestamp": "2026-10-14T20:31:04.313Z",
+          "type": "model.attempt",
+          "taskId": "69674e94-3c95-4d21-9b21-f59ab40024a6",
+          "executionId": "683ac58b-4c8b-4058-9965-4353fe9b27fb",
+          "parentTaskId": "2c63a8ff-e7b3-43d1-8519-c773e5e02681",
+          "agent": "Archivo a",
+          "provider": "chatgpt",
+          "model": "gpt-6-luna",
+          "attempt": 5
+        },
+        {
+          "timestamp": "2026-10-14T20:31:20.982Z",
+          "type": "model.end",
+          "taskId": "69674e94-3c95-4d21-9b21-f59ab40024a6",
+          "executionId": "683ac58b-4c8b-4058-9965-4353fe9b27fb",
+          "parentTaskId": "2c63a8ff-e7b3-43d1-8519-c773e5e02681",
+          "agent": "Archivo a",
+          "provider": "chatgpt",
+          "model": "gpt-6-luna",
+          "durationMs": 16669.211399999997,
+          "usage": {
+            "source": "chatgpt",
+            "inputTokens": 265,
+            "outputTokens": 8,
+            "totalTokens": 273
+          }
+        },
+        {
+          "timestamp": "2026-10-14T20:31:20.985Z",
+          "type": "task.end",
+          "taskId": "69674e94-3c95-4d21-9b21-f59ab40024a6",
+          "executionId": "683ac58b-4c8b-4058-9965-4353fe9b27fb",
+          "parentTaskId": "2c63a8ff-e7b3-43d1-8519-c773e5e02681",
+          "agent": "Archivo a",
+          "provider": "chatgpt",
+          "model": "gpt-6-luna",
+          "durationMs": 27928.012899999998,
+          "result": "Primer trabajo independiente.",
+          "usage": {
+            "requests": 2,
+            "inputTokens": 435,
+            "outputTokens": 58,
+            "totalTokens": 493,
+            "calls": [
+              {
+                "source": "chatgpt",
+                "inputTokens": 170,
+                "outputTokens": 50,
+                "totalTokens": 220
+              },
+              {
+                "source": "chatgpt",
+                "inputTokens": 265,
+                "outputTokens": 8,
+                "totalTokens": 273
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "taskId": "6569524e-ec46-4f66-8946-f70a0a036a67",
+      "status": "completed",
+      "output": "{\"output\":\"Primer trabajo independiente.\\nSegundo trabajo independiente.\",\"assessments\":[{\"taskId\":\"crear-primer-archivo\",\"status\":\"accepted\",\"reason\":\"El resultado devuelve únicamente el texto exacto solicitado.\"},{\"taskId\":\"crear-segundo-archivo\",\"status\":\"accepted\",\"reason\":\"El resultado devuelve únicamente el texto exacto solicitado.\"}]}",
+      "usage": {
+        "requests": 1,
+        "inputTokens": 431,
+        "outputTokens": 75,
+        "totalTokens": 506,
+        "calls": [
+          {
+            "source": "chatgpt",
+            "inputTokens": 431,
+            "outputTokens": 75,
+            "totalTokens": 506
+          }
+        ]
+      },
+      "actions": [
+        {
+          "timestamp": "2026-10-14T20:31:20.987Z",
+          "type": "task.start",
+          "taskId": "6569524e-ec46-4f66-8946-f70a0a036a67",
+          "executionId": "683ac58b-4c8b-4058-9965-4353fe9b27fb",
+          "parentTaskId": "2c63a8ff-e7b3-43d1-8519-c773e5e02681",
+          "agent": "Coordinador",
+          "provider": "chatgpt",
+          "model": "gpt-6-luna"
+        },
+        {
+          "timestamp": "2026-10-14T20:31:20.990Z",
+          "type": "model.start",
+          "taskId": "6569524e-ec46-4f66-8946-f70a0a036a67",
+          "executionId": "683ac58b-4c8b-4058-9965-4353fe9b27fb",
+          "parentTaskId": "2c63a8ff-e7b3-43d1-8519-c773e5e02681",
+          "agent": "Coordinador",
+          "provider": "chatgpt",
+          "model": "gpt-6-luna"
+        },
+        {
+          "timestamp": "2026-10-14T20:31:20.991Z",
+          "type": "model.attempt",
+          "taskId": "6569524e-ec46-4f66-8946-f70a0a036a67",
+          "executionId": "683ac58b-4c8b-4058-9965-4353fe9b27fb",
+          "parentTaskId": "2c63a8ff-e7b3-43d1-8519-c773e5e02681",
+          "agent": "Coordinador",
+          "provider": "chatgpt",
+          "model": "gpt-6-luna",
+          "attempt": 6
+        },
+        {
+          "timestamp": "2026-10-14T20:31:32.775Z",
+          "type": "model.end",
+          "taskId": "6569524e-ec46-4f66-8946-f70a0a036a67",
+          "executionId": "683ac58b-4c8b-4058-9965-4353fe9b27fb",
+          "parentTaskId": "2c63a8ff-e7b3-43d1-8519-c773e5e02681",
+          "agent": "Coordinador",
+          "provider": "chatgpt",
+          "model": "gpt-6-luna",
+          "durationMs": 11784.6066,
+          "usage": {
+            "source": "chatgpt",
+            "inputTokens": 431,
+            "outputTokens": 75,
+            "totalTokens": 506
+          }
+        },
+        {
+          "timestamp": "2026-10-14T20:31:32.778Z",
+          "type": "task.end",
+          "taskId": "6569524e-ec46-4f66-8946-f70a0a036a67",
+          "executionId": "683ac58b-4c8b-4058-9965-4353fe9b27fb",
+          "parentTaskId": "2c63a8ff-e7b3-43d1-8519-c773e5e02681",
+          "agent": "Coordinador",
+          "provider": "chatgpt",
+          "model": "gpt-6-luna",
+          "durationMs": 11790.907599999999,
+          "result": "{\"output\":\"Primer trabajo independiente.\\nSegundo trabajo independiente.\",\"assessments\":[{\"taskId\":\"crear-primer-archivo\",\"status\":\"accepted\",\"reason\":\"El resultado devuelve únicamente el texto exacto solicitado.\"},{\"taskId\":\"crear-segundo-archivo\",\"status\":\"accepted\",\"reason\":\"El resultado devuelve únicamente el texto exacto solicitado.\"}]}",
+          "usage": {
+            "requests": 1,
+            "inputTokens": 431,
+            "outputTokens": 75,
+            "totalTokens": 506,
+            "calls": [
+              {
+                "source": "chatgpt",
+                "inputTokens": 431,
+                "outputTokens": 75,
+                "totalTokens": 506
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "timestamp": "2026-10-14T20:30:37.511Z",
+      "type": "execution.start",
+      "executionId": "683ac58b-4c8b-4058-9965-4353fe9b27fb",
+      "parentTaskId": "2c63a8ff-e7b3-43d1-8519-c773e5e02681",
+      "maxCalls": 6,
+      "timeoutMs": null,
+      "maxConcurrency": 2,
+      "maxDepth": 1
+    },
+    {
+      "timestamp": "2026-10-14T20:30:53.052Z",
+      "type": "execution.plan",
+      "executionId": "683ac58b-4c8b-4058-9965-4353fe9b27fb",
+      "parentTaskId": "2c63a8ff-e7b3-43d1-8519-c773e5e02681",
+      "plan": {
+        "mode": "parallel",
+        "reason": "Son dos trabajos explícitamente independientes; se asigna uno a cada agente, sin dependencias.",
+        "tasks": [
+          {
+            "id": "crear-primer-archivo",
+            "agent": "a",
+            "input": "Usa create_text_file una sola vez para crear a-550d086b-54dd-45bd-8ecf-bdaf79bd5a43.txt con el texto exacto: \"Primer trabajo independiente.\" Devuelve solo el contenido exacto del archivo.",
+            "rigor": "simple",
+            "dependsOn": [],
+            "criteria": [
+              "Crea el archivo indicado con el texto exacto, sin añadir ni omitir caracteres.",
+              "Devuelve solo el contenido exacto del archivo."
+            ]
+          },
+          {
+            "id": "crear-segundo-archivo",
+            "agent": "b",
+            "input": "Usa create_text_file una sola vez para crear b-550d086b-54dd-45bd-8ecf-bdaf79bd5a43.txt con el texto exacto: \"Segundo trabajo independiente.\" Devuelve solo el contenido exacto del archivo.",
+            "rigor": "simple",
+            "dependsOn": [],
+            "criteria": [
+              "Crea el archivo indicado con el texto exacto, sin añadir ni omitir caracteres.",
+              "Devuelve solo el contenido exacto del archivo."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "timestamp": "2026-10-14T20:30:53.054Z",
+      "type": "model.selected",
+      "executionId": "683ac58b-4c8b-4058-9965-4353fe9b27fb",
+      "parentTaskId": "2c63a8ff-e7b3-43d1-8519-c773e5e02681",
+      "subtaskId": "crear-primer-archivo",
+      "selection": {
+        "provider": "chatgpt",
+        "model": "gpt-6-luna"
+      },
+      "rigor": "simple",
+      "reason": "Candidato suficiente según perfil y preferencia económica configurada."
+    },
+    {
+      "timestamp": "2026-10-14T20:30:53.054Z",
+      "type": "model.selected",
+      "executionId": "683ac58b-4c8b-4058-9965-4353fe9b27fb",
+      "parentTaskId": "2c63a8ff-e7b3-43d1-8519-c773e5e02681",
+      "subtaskId": "crear-segundo-archivo",
+      "selection": {
+        "provider": "chatgpt",
+        "model": "gpt-6-luna"
+      },
+      "rigor": "simple",
+      "reason": "Candidato suficiente según perfil y preferencia económica configurada."
+    },
+    {
+      "timestamp": "2026-10-14T20:30:53.055Z",
+      "type": "delegation.start",
+      "executionId": "683ac58b-4c8b-4058-9965-4353fe9b27fb",
+      "parentTaskId": "2c63a8ff-e7b3-43d1-8519-c773e5e02681",
+      "agent": "a",
+      "subtaskId": "crear-primer-archivo"
+    },
+    {
+      "timestamp": "2026-10-14T20:30:53.056Z",
+      "type": "delegation.start",
+      "executionId": "683ac58b-4c8b-4058-9965-4353fe9b27fb",
+      "parentTaskId": "2c63a8ff-e7b3-43d1-8519-c773e5e02681",
+      "agent": "b",
+      "subtaskId": "crear-segundo-archivo"
+    },
+    {
+      "timestamp": "2026-10-14T20:31:16.797Z",
+      "type": "delegation.end",
+      "taskId": "d269c930-600c-46bb-95a1-f8b48208e0f9",
+      "executionId": "683ac58b-4c8b-4058-9965-4353fe9b27fb",
+      "parentTaskId": "2c63a8ff-e7b3-43d1-8519-c773e5e02681",
+      "subtaskId": "crear-segundo-archivo",
+      "status": "completed"
+    },
+    {
+      "timestamp": "2026-10-14T20:31:20.986Z",
+      "type": "delegation.end",
+      "taskId": "69674e94-3c95-4d21-9b21-f59ab40024a6",
+      "executionId": "683ac58b-4c8b-4058-9965-4353fe9b27fb",
+      "parentTaskId": "2c63a8ff-e7b3-43d1-8519-c773e5e02681",
+      "subtaskId": "crear-primer-archivo",
+      "status": "completed"
+    },
+    {
+      "timestamp": "2026-10-14T20:31:32.780Z",
+      "type": "quality.review",
+      "executionId": "683ac58b-4c8b-4058-9965-4353fe9b27fb",
+      "parentTaskId": "2c63a8ff-e7b3-43d1-8519-c773e5e02681",
+      "review": {
+        "output": "Primer trabajo independiente.\nSegundo trabajo independiente.",
+        "assessments": [
+          {
+            "taskId": "crear-primer-archivo",
+            "status": "accepted",
+            "reason": "El resultado devuelve únicamente el texto exacto solicitado."
+          },
+          {
+            "taskId": "crear-segundo-archivo",
+            "status": "accepted",
+            "reason": "El resultado devuelve únicamente el texto exacto solicitado."
+          }
+        ]
+      }
+    },
+    {
+      "timestamp": "2026-10-14T20:31:32.782Z",
+      "type": "execution.end",
+      "executionId": "683ac58b-4c8b-4058-9965-4353fe9b27fb",
+      "parentTaskId": "2c63a8ff-e7b3-43d1-8519-c773e5e02681",
+      "attempts": 6,
+      "usage": {
+        "requests": 6,
+        "inputTokens": 1817,
+        "outputTokens": 537,
+        "totalTokens": 2354,
+        "unreportedAttempts": 0,
+        "calls": [
+          {
+            "source": "chatgpt",
+            "inputTokens": 516,
+            "outputTokens": 346,
+            "totalTokens": 862
+          },
+          {
+            "source": "chatgpt",
+            "inputTokens": 170,
+            "outputTokens": 50,
+            "totalTokens": 220
+          },
+          {
+            "source": "chatgpt",
+            "inputTokens": 265,
+            "outputTokens": 8,
+            "totalTokens": 273
+          },
+          {
+            "source": "chatgpt",
+            "inputTokens": 170,
+            "outputTokens": 50,
+            "totalTokens": 220
+          },
+          {
+            "source": "chatgpt",
+            "inputTokens": 265,
+            "outputTokens": 8,
+            "totalTokens": 273
+          },
+          {
+            "source": "chatgpt",
+            "inputTokens": 431,
+            "outputTokens": 75,
+            "totalTokens": 506
+          }
+        ]
+      }
+    }
+  ]
+}

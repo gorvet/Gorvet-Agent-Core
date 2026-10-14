@@ -1,0 +1,36 @@
+{
+  "timestamp": "2026-10-14T20:13:20.004Z",
+  "node": "v24.19.0",
+  "commit": "a390fed86cd22e5435cc6c7ca5fc44b60db1644e",
+  "filesChecked": 103,
+  "leaks": [],
+  "hashes": {
+    "src/runtime/core.js": "fd07898facaafb9303c3bc927697ab8901bbedf7b569e5b389f2c1b7bafc68a8",
+    "src/runtime/orchestrator.js": "bb9208741b81e2ba09102ea382f345ccfb1087632424bcf04a10fff74206269e",
+    "src/runtime/execution.js": "99cfcdbc5a99bece3f3e3066efb710c89faa907ebe9d56e66cefb39b95ad6d71",
+    "src/routing/policy.js": "d4f7997eabe47b5d4a3041e4e77c453e2bd960e53780392104c692eebf7eafae",
+    "src/tools/text-files.js": "b302cf1dedc49357769d78ead09992598753a5ad6f4c6c94b5bd5bb23d012232",
+    "test/text-files.test.js": "86452c1cb7eda2f41c6e579da0b24a3328df101d773d3cc4e92ad2f8cd633f72"
+  },
+  "fileSecurityUnchanged": {
+    "src/tools/text-files.js": true,
+    "test/text-files.test.js": true
+  },
+  "real": {
+    "verified": false,
+    "status": "failed",
+    "attempts": 5,
+    "totalTokens": null,
+    "overlapped": false,
+    "files": [
+      {
+        "name": "a-0f8e3386-cacb-45e5-848b-c9b03691b4ea.txt",
+        "matches": false
+      },
+      {
+        "name": "b-0f8e3386-cacb-45e5-848b-c9b03691b4ea.txt",
+        "matches": false
+      }
+    ]
+  }
+}

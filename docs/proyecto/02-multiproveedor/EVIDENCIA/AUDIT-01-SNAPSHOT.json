@@ -1,0 +1,103 @@
+{
+  "timestamp": "2026-10-14T19:36:34.048Z",
+  "commit": "a390fed86cd22e5435cc6c7ca5fc44b60db1644e",
+  "workingTree": "cambios locales sin commit",
+  "hashes": {
+    "src/providers/chatgpt.js": "be2a8addf53ec1d35528d56937d688cfa0f4a85b5ee2174b4a7ea01a290ba6c6",
+    "src/auth/chatgpt-auth.js": "aae0ab36aff4ab7321e8259740d860ef0d941b84e65fdd145138fab09399fbd0",
+    "src/auth/protected-store.js": "0e0b29e4345f811911e03a3c78e56f2851bae6cbc1343b2c7843457c025d65b3",
+    "src/tools/text-files.js": "b302cf1dedc49357769d78ead09992598753a5ad6f4c6c94b5bd5bb23d012232",
+    "test/text-files.test.js": "86452c1cb7eda2f41c6e579da0b24a3328df101d773d3cc4e92ad2f8cd633f72"
+  },
+  "checks": {
+    "GEMINI": {
+      "verified": true,
+      "status": "completed",
+      "model": "gemini-3.5-flash-lite",
+      "provider": "gemini",
+      "usage": {
+        "requests": 3,
+        "inputTokens": 1150,
+        "outputTokens": 135,
+        "totalTokens": 1285,
+        "calls": [
+          {
+            "source": "gemini",
+            "inputTokens": 254,
+            "outputTokens": 70,
+            "totalTokens": 324,
+            "candidateTokens": 70,
+            "thoughtTokens": null,
+            "cachedTokens": null
+          },
+          {
+            "source": "gemini",
+            "inputTokens": 384,
+            "outputTokens": 53,
+            "totalTokens": 437,
+            "candidateTokens": 53,
+            "thoughtTokens": null,
+            "cachedTokens": null
+          },
+          {
+            "source": "gemini",
+            "inputTokens": 512,
+            "outputTokens": 12,
+            "totalTokens": 524,
+            "candidateTokens": 12,
+            "thoughtTokens": null,
+            "cachedTokens": null
+          }
+        ]
+      },
+      "fileMatchesOutput": true,
+      "tools": [
+        "create_text_file",
+        "read_text_file"
+      ]
+    },
+    "CHATGPT": {
+      "verified": true,
+      "status": "completed",
+      "model": "gpt-6-luna",
+      "provider": "chatgpt",
+      "usage": {
+        "requests": 3,
+        "inputTokens": 954,
+        "outputTokens": 121,
+        "totalTokens": 1075,
+        "calls": [
+          {
+            "source": "chatgpt",
+            "inputTokens": 212,
+            "outputTokens": 60,
+            "totalTokens": 272
+          },
+          {
+            "source": "chatgpt",
+            "inputTokens": 318,
+            "outputTokens": 44,
+            "totalTokens": 362
+          },
+          {
+            "source": "chatgpt",
+            "inputTokens": 424,
+            "outputTokens": 17,
+            "totalTokens": 441
+          }
+        ]
+      },
+      "fileMatchesOutput": true,
+      "tools": [
+        "create_text_file",
+        "read_text_file"
+      ]
+    },
+    "src/tools/text-files.js": {
+      "matchesInitialCommit": true
+    },
+    "test/text-files.test.js": {
+      "matchesInitialCommit": true
+    }
+  }
+}

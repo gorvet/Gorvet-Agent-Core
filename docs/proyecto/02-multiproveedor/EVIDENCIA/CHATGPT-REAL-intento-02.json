@@ -1,0 +1,92 @@
+{
+  "mode": "chatgpt real",
+  "verified": false,
+  "file": "prueba-0a76fff5-d2c1-4744-8834-c7b940d5a9e1.txt",
+  "taskId": "1101d061-d31f-47c9-b89e-5e45d83de33a",
+  "status": "failed",
+  "error": {
+    "name": "Error",
+    "code": "EMPTY_RESPONSE",
+    "message": "ChatGPT no devolvió texto ni herramientas."
+  },
+  "usage": {
+    "requests": 1,
+    "inputTokens": 216,
+    "outputTokens": 64,
+    "totalTokens": 280,
+    "calls": [
+      {
+        "source": "chatgpt",
+        "inputTokens": 216,
+        "outputTokens": 64,
+        "totalTokens": 280
+      }
+    ]
+  },
+  "actions": [
+    {
+      "timestamp": "2026-10-14T18:46:45.366Z",
+      "type": "task.start",
+      "taskId": "1101d061-d31f-47c9-b89e-5e45d83de33a",
+      "agent": "Agente de texto",
+      "provider": "chatgpt",
+      "model": "gpt-6-luna"
+    },
+    {
+      "timestamp": "2026-10-14T18:46:45.397Z",
+      "type": "model.start",
+      "taskId": "1101d061-d31f-47c9-b89e-5e45d83de33a",
+      "agent": "Agente de texto",
+      "provider": "chatgpt",
+      "model": "gpt-6-luna"
+    },
+    {
+      "timestamp": "2026-10-14T18:46:53.261Z",
+      "type": "model.error",
+      "taskId": "1101d061-d31f-47c9-b89e-5e45d83de33a",
+      "agent": "Agente de texto",
+      "provider": "chatgpt",
+      "model": "gpt-6-luna",
+      "durationMs": 7863.833199999999,
+      "error": {
+        "name": "Error",
+        "code": "EMPTY_RESPONSE",
+        "message": "ChatGPT no devolvió texto ni herramientas."
+      },
+      "usage": {
+        "source": "chatgpt",
+        "inputTokens": 216,
+        "outputTokens": 64,
+        "totalTokens": 280
+      }
+    },
+    {
+      "timestamp": "2026-10-14T18:46:53.302Z",
+      "type": "task.error",
+      "taskId": "1101d061-d31f-47c9-b89e-5e45d83de33a",
+      "agent": "Agente de texto",
+      "provider": "chatgpt",
+      "model": "gpt-6-luna",
+      "durationMs": 7936.223099999999,
+      "error": {
+        "name": "Error",
+        "code": "EMPTY_RESPONSE",
+        "message": "ChatGPT no devolvió texto ni herramientas."
+      },
+      "usage": {
+        "requests": 1,
+        "inputTokens": 216,
+        "outputTokens": 64,
+        "totalTokens": 280,
+        "calls": [
+          {
+            "source": "chatgpt",
+            "inputTokens": 216,
+            "outputTokens": 64,
+            "totalTokens": 280
+          }
+        ]
+      }
+    }
+  ]
+}
