@@ -1,0 +1,39 @@
+
+> gorvet-agent-core@0.1.0 test
+> node --test test/*.test.js
+
+✔ redacta credenciales anidadas sin ocultar métricas de tokens (4.918ms)
+✔ eventos secuenciales, timestamp y errores de destino visibles (69.4041ms)
+✔ traduce texto, instrucciones y esquemas; rechaza capacidades incompatibles (19.8777ms)
+✔ conserva orden, firmas y dos llamadas paralelas una sola vez en el historial (8.8146ms)
+✔ uso real distingue pensamiento y campos ausentes (0.7915ms)
+✔ proveedor propaga abort y no contacta transporte con opciones rechazadas (4.0834ms)
+✔ la conversión fallida conserva métricas normalizadas sin adjuntar datos de respuesta (1.4704ms)
+✔ cancelación recibida después de inferencia conserva el consumo disponible (1.1716ms)
+✔ Runner real crea/lee y aísla agentes, eventos y archivos entre aplicaciones (492.0801ms)
+✔ Gemini simulado recorre tres turnos mediante Runner preservando firma y uso (273.2911ms)
+✔ errores del proveedor y contenido saneado en JSONL y resultado de error (86.4597ms)
+✔ fallo de herramienta termina la tarea sin repetir efectos (31.4207ms)
+✔ maxTurns limita ciclos; timeout cancela el transporte y close cancela tareas (268.1157ms)
+✔ agente sin herramientas no recibe permiso mediante instrucciones (43.5413ms)
+✔ configuración inválida falla antes de inferencia (1.3773ms)
+✔ uso de Gemini en error incomplete se conserva una sola vez (20.0052ms)
+✔ uso de Gemini en error blocked se conserva una sola vez (20.0929ms)
+✔ uso de Gemini en error empty se conserva una sola vez (27.4205ms)
+✔ uso de Gemini en error invalid se conserva una sola vez (27.0252ms)
+✔ uso de Gemini en error unknown se conserva una sola vez (26.506ms)
+✔ error de herramienta conserva uso del modelo sin duplicarlo (40.2023ms)
+✔ crea y lee UTF-8; límite por bytes y rechazo de sobrescritura (422.9636ms)
+✔ rechaza escapes, rutas de Windows, ADS, nombres reservados y archivos no textuales (333.2818ms)
+✔ rechaza junctions incluso dentro de la raíz y raíz enlazada (287.7031ms)
+✔ rechaza hardlinks (43.316ms)
+﹣ rechaza enlaces simbólicos de archivo (26.144ms) # Windows requiere Developer Mode o privilegio para crear este enlace.
+✔ validación, subcarpeta existente, UTF-8 inválido y cancelación (955.905ms)
+ℹ tests 27
+ℹ suites 0
+ℹ pass 26
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 1
+ℹ todo 0
+ℹ duration_ms 7345.4499

@@ -1,0 +1,220 @@
+{
+  "mode": "Gemini real",
+  "verified": true,
+  "file": "prueba-17856565-dd33-4c2f-89a4-d297d3f537c1.txt",
+  "taskId": "eb8a2142-6c97-4ec5-9ba1-d6536d60b9ca",
+  "status": "completed",
+  "output": "Gorvet puede crear y leer texto con herramientas autorizadas.",
+  "usage": {
+    "requests": 3,
+    "inputTokens": 1177,
+    "outputTokens": 141,
+    "totalTokens": 1318,
+    "calls": [
+      {
+        "source": "gemini",
+        "inputTokens": 257,
+        "outputTokens": 73,
+        "totalTokens": 330,
+        "candidateTokens": 73,
+        "thoughtTokens": null,
+        "cachedTokens": null
+      },
+      {
+        "source": "gemini",
+        "inputTokens": 393,
+        "outputTokens": 56,
+        "totalTokens": 449,
+        "candidateTokens": 56,
+        "thoughtTokens": null,
+        "cachedTokens": null
+      },
+      {
+        "source": "gemini",
+        "inputTokens": 527,
+        "outputTokens": 12,
+        "totalTokens": 539,
+        "candidateTokens": 12,
+        "thoughtTokens": null,
+        "cachedTokens": null
+      }
+    ]
+  },
+  "actions": [
+    {
+      "timestamp": "2026-10-14T17:51:51.403Z",
+      "type": "task.start",
+      "taskId": "eb8a2142-6c97-4ec5-9ba1-d6536d60b9ca",
+      "agent": "Agente de texto",
+      "model": "gemini-3.5-flash-lite"
+    },
+    {
+      "timestamp": "2026-10-14T17:51:51.436Z",
+      "type": "model.start",
+      "taskId": "eb8a2142-6c97-4ec5-9ba1-d6536d60b9ca",
+      "agent": "Agente de texto",
+      "model": "gemini-3.5-flash-lite"
+    },
+    {
+      "timestamp": "2026-10-14T17:51:53.068Z",
+      "type": "model.end",
+      "taskId": "eb8a2142-6c97-4ec5-9ba1-d6536d60b9ca",
+      "agent": "Agente de texto",
+      "model": "gemini-3.5-flash-lite",
+      "durationMs": 1632.3529999999992,
+      "usage": {
+        "source": "gemini",
+        "inputTokens": 257,
+        "outputTokens": 73,
+        "totalTokens": 330,
+        "candidateTokens": 73,
+        "thoughtTokens": null,
+        "cachedTokens": null
+      }
+    },
+    {
+      "timestamp": "2026-10-14T17:51:53.082Z",
+      "type": "tool.start",
+      "taskId": "eb8a2142-6c97-4ec5-9ba1-d6536d60b9ca",
+      "agent": "Agente de texto",
+      "model": "gemini-3.5-flash-lite",
+      "actionId": "19e4c851-6395-4b69-8e28-f127ef8e3a5f",
+      "tool": "create_text_file",
+      "arguments": {
+        "name": "prueba-17856565-dd33-4c2f-89a4-d297d3f537c1.txt",
+        "text": "Gorvet puede crear y leer texto con herramientas autorizadas."
+      }
+    },
+    {
+      "timestamp": "2026-10-14T17:51:53.087Z",
+      "type": "tool.end",
+      "taskId": "eb8a2142-6c97-4ec5-9ba1-d6536d60b9ca",
+      "agent": "Agente de texto",
+      "model": "gemini-3.5-flash-lite",
+      "actionId": "19e4c851-6395-4b69-8e28-f127ef8e3a5f",
+      "tool": "create_text_file",
+      "result": {
+        "name": "prueba-17856565-dd33-4c2f-89a4-d297d3f537c1.txt",
+        "bytes": 61
+      }
+    },
+    {
+      "timestamp": "2026-10-14T17:51:53.094Z",
+      "type": "model.start",
+      "taskId": "eb8a2142-6c97-4ec5-9ba1-d6536d60b9ca",
+      "agent": "Agente de texto",
+      "model": "gemini-3.5-flash-lite"
+    },
+    {
+      "timestamp": "2026-10-14T17:51:53.996Z",
+      "type": "model.end",
+      "taskId": "eb8a2142-6c97-4ec5-9ba1-d6536d60b9ca",
+      "agent": "Agente de texto",
+      "model": "gemini-3.5-flash-lite",
+      "durationMs": 901.7462999999989,
+      "usage": {
+        "source": "gemini",
+        "inputTokens": 393,
+        "outputTokens": 56,
+        "totalTokens": 449,
+        "candidateTokens": 56,
+        "thoughtTokens": null,
+        "cachedTokens": null
+      }
+    },
+    {
+      "timestamp": "2026-10-14T17:51:53.998Z",
+      "type": "tool.start",
+      "taskId": "eb8a2142-6c97-4ec5-9ba1-d6536d60b9ca",
+      "agent": "Agente de texto",
+      "model": "gemini-3.5-flash-lite",
+      "actionId": "1bdcc5bd-4a2b-4f8b-934c-1e07f98c7837",
+      "tool": "read_text_file",
+      "arguments": {
+        "name": "prueba-17856565-dd33-4c2f-89a4-d297d3f537c1.txt"
+      }
+    },
+    {
+      "timestamp": "2026-10-14T17:51:54.001Z",
+      "type": "tool.end",
+      "taskId": "eb8a2142-6c97-4ec5-9ba1-d6536d60b9ca",
+      "agent": "Agente de texto",
+      "model": "gemini-3.5-flash-lite",
+      "actionId": "1bdcc5bd-4a2b-4f8b-934c-1e07f98c7837",
+      "tool": "read_text_file",
+      "result": {
+        "name": "prueba-17856565-dd33-4c2f-89a4-d297d3f537c1.txt",
+        "bytes": 61,
+        "text": "Gorvet puede crear y leer texto con herramientas autorizadas."
+      }
+    },
+    {
+      "timestamp": "2026-10-14T17:51:54.003Z",
+      "type": "model.start",
+      "taskId": "eb8a2142-6c97-4ec5-9ba1-d6536d60b9ca",
+      "agent": "Agente de texto",
+      "model": "gemini-3.5-flash-lite"
+    },
+    {
+      "timestamp": "2026-10-14T17:51:54.888Z",
+      "type": "model.end",
+      "taskId": "eb8a2142-6c97-4ec5-9ba1-d6536d60b9ca",
+      "agent": "Agente de texto",
+      "model": "gemini-3.5-flash-lite",
+      "durationMs": 884.7472000000016,
+      "usage": {
+        "source": "gemini",
+        "inputTokens": 527,
+        "outputTokens": 12,
+        "totalTokens": 539,
+        "candidateTokens": 12,
+        "thoughtTokens": null,
+        "cachedTokens": null
+      }
+    },
+    {
+      "timestamp": "2026-10-14T17:51:54.891Z",
+      "type": "task.end",
+      "taskId": "eb8a2142-6c97-4ec5-9ba1-d6536d60b9ca",
+      "agent": "Agente de texto",
+      "model": "gemini-3.5-flash-lite",
+      "durationMs": 3488.031799999997,
+      "result": "Gorvet puede crear y leer texto con herramientas autorizadas.",
+      "usage": {
+        "requests": 3,
+        "inputTokens": 1177,
+        "outputTokens": 141,
+        "totalTokens": 1318,
+        "calls": [
+          {
+            "source": "gemini",
+            "inputTokens": 257,
+            "outputTokens": 73,
+            "totalTokens": 330,
+            "candidateTokens": 73,
+            "thoughtTokens": null,
+            "cachedTokens": null
+          },
+          {
+            "source": "gemini",
+            "inputTokens": 393,
+            "outputTokens": 56,
+            "totalTokens": 449,
+            "candidateTokens": 56,
+            "thoughtTokens": null,
+            "cachedTokens": null
+          },
+          {
+            "source": "gemini",
+            "inputTokens": 527,
+            "outputTokens": 12,
+            "totalTokens": 539,
+            "candidateTokens": 12,
+            "thoughtTokens": null,
+            "cachedTokens": null
+          }
+        ]
+      }
+    }
+  ]
+}

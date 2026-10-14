@@ -1,0 +1,193 @@
+{
+  "mode": "demo sin inferencia",
+  "verified": true,
+  "file": "prueba-33cfd2c1-12f1-4f43-a062-99e41ec3c4ab.txt",
+  "taskId": "cc639610-b97c-4cc8-929c-db8dfcac6c13",
+  "status": "completed",
+  "output": "Gorvet puede crear y leer texto con herramientas autorizadas.",
+  "usage": {
+    "requests": 3,
+    "inputTokens": null,
+    "outputTokens": null,
+    "totalTokens": null,
+    "calls": [
+      {
+        "source": "unreported",
+        "inputTokens": null,
+        "outputTokens": null,
+        "totalTokens": null
+      },
+      {
+        "source": "unreported",
+        "inputTokens": null,
+        "outputTokens": null,
+        "totalTokens": null
+      },
+      {
+        "source": "unreported",
+        "inputTokens": null,
+        "outputTokens": null,
+        "totalTokens": null
+      }
+    ]
+  },
+  "actions": [
+    {
+      "timestamp": "2026-10-14T16:55:59.679Z",
+      "type": "task.start",
+      "taskId": "cc639610-b97c-4cc8-929c-db8dfcac6c13",
+      "agent": "Agente de texto",
+      "model": "demo-local"
+    },
+    {
+      "timestamp": "2026-10-14T16:55:59.706Z",
+      "type": "model.start",
+      "taskId": "cc639610-b97c-4cc8-929c-db8dfcac6c13",
+      "agent": "Agente de texto",
+      "model": "demo-local"
+    },
+    {
+      "timestamp": "2026-10-14T16:55:59.708Z",
+      "type": "model.end",
+      "taskId": "cc639610-b97c-4cc8-929c-db8dfcac6c13",
+      "agent": "Agente de texto",
+      "model": "demo-local",
+      "durationMs": 2.2598000000002685,
+      "usage": {
+        "source": "unreported",
+        "inputTokens": null,
+        "outputTokens": null,
+        "totalTokens": null
+      }
+    },
+    {
+      "timestamp": "2026-10-14T16:55:59.729Z",
+      "type": "tool.start",
+      "taskId": "cc639610-b97c-4cc8-929c-db8dfcac6c13",
+      "agent": "Agente de texto",
+      "model": "demo-local",
+      "actionId": "d4198e5e-5971-43f1-94fc-204baa330733",
+      "tool": "create_text_file",
+      "arguments": {
+        "name": "prueba-33cfd2c1-12f1-4f43-a062-99e41ec3c4ab.txt",
+        "text": "Gorvet puede crear y leer texto con herramientas autorizadas."
+      }
+    },
+    {
+      "timestamp": "2026-10-14T16:55:59.734Z",
+      "type": "tool.end",
+      "taskId": "cc639610-b97c-4cc8-929c-db8dfcac6c13",
+      "agent": "Agente de texto",
+      "model": "demo-local",
+      "actionId": "d4198e5e-5971-43f1-94fc-204baa330733",
+      "tool": "create_text_file",
+      "result": {
+        "name": "prueba-33cfd2c1-12f1-4f43-a062-99e41ec3c4ab.txt",
+        "bytes": 61
+      }
+    },
+    {
+      "timestamp": "2026-10-14T16:55:59.744Z",
+      "type": "model.start",
+      "taskId": "cc639610-b97c-4cc8-929c-db8dfcac6c13",
+      "agent": "Agente de texto",
+      "model": "demo-local"
+    },
+    {
+      "timestamp": "2026-10-14T16:55:59.746Z",
+      "type": "model.end",
+      "taskId": "cc639610-b97c-4cc8-929c-db8dfcac6c13",
+      "agent": "Agente de texto",
+      "model": "demo-local",
+      "durationMs": 2.4603000000001884,
+      "usage": {
+        "source": "unreported",
+        "inputTokens": null,
+        "outputTokens": null,
+        "totalTokens": null
+      }
+    },
+    {
+      "timestamp": "2026-10-14T16:55:59.749Z",
+      "type": "tool.start",
+      "taskId": "cc639610-b97c-4cc8-929c-db8dfcac6c13",
+      "agent": "Agente de texto",
+      "model": "demo-local",
+      "actionId": "dd609f9c-5b99-47b2-9693-fcf01a77f833",
+      "tool": "read_text_file",
+      "arguments": {
+        "name": "prueba-33cfd2c1-12f1-4f43-a062-99e41ec3c4ab.txt"
+      }
+    },
+    {
+      "timestamp": "2026-10-14T16:55:59.756Z",
+      "type": "tool.end",
+      "taskId": "cc639610-b97c-4cc8-929c-db8dfcac6c13",
+      "agent": "Agente de texto",
+      "model": "demo-local",
+      "actionId": "dd609f9c-5b99-47b2-9693-fcf01a77f833",
+      "tool": "read_text_file",
+      "result": {
+        "name": "prueba-33cfd2c1-12f1-4f43-a062-99e41ec3c4ab.txt",
+        "bytes": 61,
+        "text": "Gorvet puede crear y leer texto con herramientas autorizadas."
+      }
+    },
+    {
+      "timestamp": "2026-10-14T16:55:59.760Z",
+      "type": "model.start",
+      "taskId": "cc639610-b97c-4cc8-929c-db8dfcac6c13",
+      "agent": "Agente de texto",
+      "model": "demo-local"
+    },
+    {
+      "timestamp": "2026-10-14T16:55:59.760Z",
+      "type": "model.end",
+      "taskId": "cc639610-b97c-4cc8-929c-db8dfcac6c13",
+      "agent": "Agente de texto",
+      "model": "demo-local",
+      "durationMs": 0.9369000000001506,
+      "usage": {
+        "source": "unreported",
+        "inputTokens": null,
+        "outputTokens": null,
+        "totalTokens": null
+      }
+    },
+    {
+      "timestamp": "2026-10-14T16:55:59.765Z",
+      "type": "task.end",
+      "taskId": "cc639610-b97c-4cc8-929c-db8dfcac6c13",
+      "agent": "Agente de texto",
+      "model": "demo-local",
+      "durationMs": 86.48689999999988,
+      "result": "Gorvet puede crear y leer texto con herramientas autorizadas.",
+      "usage": {
+        "requests": 3,
+        "inputTokens": null,
+        "outputTokens": null,
+        "totalTokens": null,
+        "calls": [
+          {
+            "source": "unreported",
+            "inputTokens": null,
+            "outputTokens": null,
+            "totalTokens": null
+          },
+          {
+            "source": "unreported",
+            "inputTokens": null,
+            "outputTokens": null,
+            "totalTokens": null
+          },
+          {
+            "source": "unreported",
+            "inputTokens": null,
+            "outputTokens": null,
+            "totalTokens": null
+          }
+        ]
+      }
+    }
+  ]
+}
