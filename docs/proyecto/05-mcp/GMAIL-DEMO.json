@@ -1,0 +1,8 @@
+{
+  "status": "failed",
+  "error": {
+    "name": "ToolCallError",
+    "message": "Failed to run function tools: Error: La herramienta MCP devolvió un error."
+  },
+  "calls": 0
+}

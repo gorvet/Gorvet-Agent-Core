@@ -1,0 +1,37 @@
+✔ selección por rigor/economía, elección explícita y rechazo de agente/modelo ajeno sin inferencia (164.6537ms)
+✔ modelo fijado por agente prevalece en rutas directa/planificada; override por tarea y mejora requieren autorización (254.4014ms)
+✔ dos tareas independientes se solapan; concurrencia uno serializa; decisiones y relaciones trazables (91.2084ms)
+✔ dependencias encadenadas reciben solo sus resultados; fallo bloquea dependientes y conserva independientes (35.144ms)
+✔ planes cíclicos, agentes desconocidos, profundidad y límites inválidos se rechazan antes de trabajadores (32.2992ms)
+✔ presupuesto compartido se reserva antes del transporte bajo carreras; plazo opcional y cancelación (78.9279ms)
+✔ reintentos técnicos con mismo modelo respetan máximos, presupuesto y uso; no reintentan cuota (249.0102ms)
+✔ reintentar una respuesta no repite la herramienta ya ejecutada; el historial se conserva (63.817ms)
+✔ calidad insuficiente mejora una vez sin herramientas; modelo fijo conserva elección salvo permiso (66.1838ms)
+✔ evaluación ambigua consulta sin mejorar; límite cero/uno corta mejoras sin cambiar por errores técnicos (185.1252ms)
+✔ inactividad SSE corta lectura bloqueada y se reinicia con progreso (431.3653ms)
+✔ recursos de archivos en conflicto se serializan y una colisión no sobrescribe contenido (185.5633ms)
+✔ presupuesto agotado en paralelo no deja tareas desaparecidas ni excede transportes (77.6558ms)
+✔ consulta humana cancelable no mejora sin respuesta; aprobación permite una mejora (316.414ms)
+✔ cancelación durante backoff detiene reintentos y métricas por intento se suman una sola vez (165.8006ms)
+✔ HTTP/SSE real local: reconexión e inactividad conservan petición y presupuesto entre adaptador y Runner (885.5772ms)
+✔ Runner real crea/lee y aísla agentes, eventos y archivos entre aplicaciones (286.591ms)
+✔ Gemini simulado recorre tres turnos mediante Runner preservando firma y uso (79.362ms)
+✔ errores del proveedor y contenido saneado en JSONL y resultado de error (102.7224ms)
+✔ fallo de herramienta termina la tarea sin repetir efectos (32.9467ms)
+✔ maxTurns limita ciclos; timeout cancela el transporte y close cancela tareas (193.0303ms)
+✔ agente sin herramientas no recibe permiso mediante instrucciones (23.8594ms)
+✔ configuración inválida falla antes de inferencia (2.406ms)
+✔ uso de Gemini en error incomplete se conserva una sola vez (20.0815ms)
+✔ uso de Gemini en error blocked se conserva una sola vez (17.3019ms)
+✔ uso de Gemini en error empty se conserva una sola vez (23.114ms)
+✔ uso de Gemini en error invalid se conserva una sola vez (22.5171ms)
+✔ uso de Gemini en error unknown se conserva una sola vez (14.0453ms)
+✔ error de herramienta conserva uso del modelo sin duplicarlo (27.8025ms)
+ℹ tests 29
+ℹ suites 0
+ℹ pass 29
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5854.2677

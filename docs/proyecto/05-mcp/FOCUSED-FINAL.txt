@@ -1,0 +1,20 @@
+✔ Gmail MCP expone solo consultas, limita argumentos y oculta errores (43.3391ms)
+✔ Google OAuth usa PKCE/state de SDK y rechaza callback ajeno antes del canje (75.5673ms)
+✔ Google OAuth cancelado cierra loopback sin canjear códigos (15.2196ms)
+✔ MCP stdio: Runner real ejecuta proceso y no hereda secretos no asignados (679.3325ms)
+✔ MCP Streamable HTTP usa el transporte real del SDK (149.3233ms)
+✔ MCP deniega servidores, agentes y tareas sin permiso; nombres sin colisiones (1277.614ms)
+"C:\Users\JUANKD~1\AppData\Local\Temp\missing-gorvet-executable" no se reconoce como un comando interno o externo,
+programa o archivo por lotes ejecutable.
+✔ MCP indisponible, esquema inválido y isError son fallos explícitos sin secretos (1296.3984ms)
+✔ MCP petición lenta se cancela y el core cierra el proceso (662.172ms)
+✔ MCP configuración es explícita, copiada y no expone credenciales (617.8617ms)
+✔ MCP cierre durante una llamada y timeout terminan sin éxito tardío (3197.6815ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8874.2365

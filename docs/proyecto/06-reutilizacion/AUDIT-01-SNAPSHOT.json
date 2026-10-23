@@ -1,0 +1,42 @@
+{
+  "files": {
+    "docs/REUTILIZACION.md": "b2f202c7dacf0c5e341f274f881db04ea49b882505ccf7441b8bd49ac7e15411",
+    "docs/proyecto/06-reutilizacion/CONCILIACION.md": "0f4b1c36776d660874d0cd7f60e788d7c25d812e762de5ffade438f4bb54adf7",
+    "docs/proyecto/06-reutilizacion/TAREAS.md": "b1d10bdd89c1f5732faa538bd0c33234a08cb4e1bbc8e0f8279804d08f42510e",
+    "examples/minimal-app/app.js": "be896e5f6ad41ec149dd38c2f24b423ca50ef41e18bed659129244a774bc8a0f",
+    "package-lock.json": "816a589a1e308779fd566ae0f0557888b709f4bcd82e985ca7d843ccd919a620",
+    "package.json": "17043d32d07726a3ec941d7ceb62d6c6b3fbaba21aa19883a55486be6c0ca999",
+    "scripts/package.js": "bc196b14077163d0be2b87e105b62e2c44ab3baf8d86172971f809d58a21cd16",
+    "scripts/verify-package.js": "865625d5cbb0ae1e3a0990b0381403ad48a3f7658b1278483ee4c7309f2dbfde",
+    "src/application/context.js": "5c7b04f0289a0ea8a5abdabebc9a8a3aa3086abd5ccd0d3baba8e23c16949703",
+    "src/auth/chatgpt-auth.js": "aae0ab36aff4ab7321e8259740d860ef0d941b84e65fdd145138fab09399fbd0",
+    "src/auth/protected-store.js": "0e0b29e4345f811911e03a3c78e56f2851bae6cbc1343b2c7843457c025d65b3",
+    "src/config/config.js": "debfd14ad4f9889a62a8b4119135df9ea4a9b52908fd12d7f87953807f023911",
+    "src/config/diagnostics.js": "538418f13e1011c8343222779266c29cefb7503d3065f5d15d4c2841b363fe5c",
+    "src/index.js": "97fa87842eef438d168568b1987751928564895e41da52480a9cdbdcef119bfa",
+    "src/mcp/registry.js": "b959849d440139f395b6265cd20212d64745f7738182aad4cd28ee1c3c75c89e",
+    "src/observability/events.js": "4bc50cc67396d52558adde1aca26c752025898c613a78069dca270129db83f30",
+    "src/providers/chat-completions.js": "31783f6ce98c01a4a036ec6cdd15fa8324598f0503ce0368bd93ee9920b9a9dd",
+    "src/providers/chatgpt.js": "2fa70c96b520745aa8ddd485332dbc25c755abb156b8a638a7be44e58d15b2b6",
+    "src/providers/gemini.js": "eeee9d8603cbd3fc1a7a60927c9ea33a549e4426f9c40259185127d952c97045",
+    "src/providers/ollama.js": "74982ca477625c7d9f82dc9cda38876d5482a939b0ef5f3f842ec374f22f550f",
+    "src/providers/protocol.js": "d4a061c017c6df063e39b74b402ff534e3126a3f606aa248b78d0a99765b1bf5",
+    "src/providers/registry.js": "b060b30eba8dd26a049c0436cec075759e29de3dd8aacbe0f7ae12e8162405b4",
+    "src/routing/policy.js": "d4f7997eabe47b5d4a3041e4e77c453e2bd960e53780392104c692eebf7eafae",
+    "src/runtime/core.js": "9ceed1f4614337fe0c79afe7af8234092dee932aedb9b8db7bfc2cb1679e3bf9",
+    "src/runtime/execution.js": "99cfcdbc5a99bece3f3e3066efb710c89faa907ebe9d56e66cefb39b95ad6d71",
+    "src/runtime/orchestrator.js": "bb9208741b81e2ba09102ea382f345ccfb1087632424bcf04a10fff74206269e",
+    "src/skills/crc.js": "d037e88ec3032be6cffe5875a68897d71231713a71fce6fdf93bfde8a82fa5b4",
+    "src/skills/formats.js": "71ffbacc4421d77a80bab05abadc79d93656fff99145dbdffaba9431384e303e",
+    "src/skills/install.js": "b9e7fb46cb40a87beb342490fa512bfe90b3a3d2715963cd383e7f55eba5695d",
+    "src/skills/paths.js": "d41f00d9bbbfaccf1c6c95bffeea3031cb5afd7785a3149708fe7a4df634ca36",
+    "src/skills/process.js": "05584fb934a18e271e17c8f976d20ffdab813b21206fefe4bb8b0c3205597f36",
+    "src/skills/store.js": "4fdd8136c020296fc7cd976ccdbc6853a03872564931f1971c668f9b19b10f20",
+    "src/tools/text-files.js": "b302cf1dedc49357769d78ead09992598753a5ad6f4c6c94b5bd5bb23d012232",
+    "test/application.test.js": "d3947bbe449217a7e1572981b5b3697be80c5587d4c8b12b2b9092ff3e0d2e0a"
+  },
+  "artifact": {
+    "path": "dist/gorvet-agent-core-0.2.0.tgz",
+    "sha256": "fc11be28f3cb7fda79f68b21b8b4ad7ce4ec04a1e6dd01f9bc995f565bc25b1e"
+  }
+}

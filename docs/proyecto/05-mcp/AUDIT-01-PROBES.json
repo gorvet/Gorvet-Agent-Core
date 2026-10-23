@@ -1,0 +1,11 @@
+{
+  "timestamp": "2026-10-15T17:22:46.056Z",
+  "probes": {
+    "configuredSecretsRedacted": false,
+    "concurrentConnect": true,
+    "disconnectedNoSuccess": true,
+    "reconnectExistingAgent": true,
+    "httpServerStopped": true,
+    "closeTwice": true
+  }
+}

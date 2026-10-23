@@ -1,0 +1,17 @@
+✔ instala complemento completo desde carpeta, conserva binarios y ejecuta Node real (534.2199ms)
+✔ ZIP portable envuelto y ZIP de Skill en raíz preservan todos los recursos (429.2209ms)
+✔ ZIP peligrosos, duplicados, corruptos y límites fallan sin instalación parcial (266.6537ms)
+✔ manifiesto portable: validación, fallos aislados y descubrimiento no recursivo (2444.5606ms)
+✔ scripts deshabilitados, intérprete ausente, errores, salida excesiva, plazo y cancelación (5176.3175ms)
+✔ enlaces externos no se instalan ni se leen (136.3795ms)
+✔ Runner público activa Skill, lee binario y ejecuta script; selección manual y aislamiento (704.212ms)
+✔ recursos compartidos del complemento, rollback de catálogo duplicado y CLI real (6881.5203ms)
+✔ close del núcleo cancela y espera al proceso de una herramienta SDK (1194.0522ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 20108.6454

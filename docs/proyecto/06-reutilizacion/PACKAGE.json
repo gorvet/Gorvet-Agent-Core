@@ -1,0 +1,34 @@
+{
+  "status": "passed",
+  "package": "gorvet-agent-core",
+  "version": "0.2.0",
+  "packedFiles": 32,
+  "externalInstallation": true,
+  "developmentDependenciesOmitted": true,
+  "consumer": {
+    "appId": "minimal-app",
+    "status": "completed",
+    "output": "Archivo creado desde una aplicación independiente.",
+    "file": "example-23885a02-c3b9-4020-ad50-00fdc5150935.txt",
+    "usage": {
+      "requests": 2,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "calls": [
+        {
+          "source": "unreported",
+          "inputTokens": null,
+          "outputTokens": null,
+          "totalTokens": null
+        },
+        {
+          "source": "unreported",
+          "inputTokens": null,
+          "outputTokens": null,
+          "totalTokens": null
+        }
+      ]
+    }
+  }
+}

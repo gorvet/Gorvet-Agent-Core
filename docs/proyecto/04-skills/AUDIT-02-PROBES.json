@@ -1,0 +1,111 @@
+{
+  "timestamp": "2026-10-15T01:51:12.375Z",
+  "node": "v24.19.0",
+  "platform": "win32",
+  "records": [
+    {
+      "name": "unassigned-id",
+      "assigned": [
+        "audit-domain:allowed"
+      ],
+      "request": {
+        "name": "unassigned-id",
+        "tool": "activate_skill",
+        "arguments": {
+          "skill": "audit-domain:other"
+        }
+      },
+      "expected": "denied",
+      "observed": "failed",
+      "denied": true,
+      "toolCompleted": false,
+      "error": {
+        "name": "ToolCallError",
+        "message": "Failed to run function tools: Error: La Skill no está asignada a este agente o tarea."
+      }
+    },
+    {
+      "name": "unassigned-resource-through-sibling",
+      "assigned": [
+        "audit-domain:allowed"
+      ],
+      "request": {
+        "name": "unassigned-resource-through-sibling",
+        "tool": "read_skill_resource",
+        "arguments": {
+          "skill": "audit-domain:allowed",
+          "path": "../other/private.txt"
+        }
+      },
+      "expected": "denied",
+      "observed": "failed",
+      "denied": true,
+      "toolCompleted": false,
+      "error": {
+        "name": "ToolCallError",
+        "message": "Failed to run function tools: Error: El destino pertenece a una Skill no asignada a esta tarea."
+      },
+      "directApiError": "SKILL_PERMISSION_DENIED"
+    },
+    {
+      "name": "unassigned-script-through-sibling",
+      "assigned": [
+        "audit-domain:allowed"
+      ],
+      "request": {
+        "name": "unassigned-script-through-sibling",
+        "tool": "run_skill_script",
+        "arguments": {
+          "skill": "audit-domain:allowed",
+          "path": "../other/scripts/proof.mjs",
+          "args": []
+        }
+      },
+      "expected": "denied",
+      "observed": "failed",
+      "denied": true,
+      "toolCompleted": false,
+      "error": {
+        "name": "ToolCallError",
+        "message": "Failed to run function tools: Error: El destino pertenece a una Skill no asignada a esta tarea."
+      }
+    }
+  ],
+  "allDenied": true,
+  "hashes": {
+    "src/auth/chatgpt-auth.js": "aae0ab36aff4ab7321e8259740d860ef0d941b84e65fdd145138fab09399fbd0",
+    "src/auth/protected-store.js": "0e0b29e4345f811911e03a3c78e56f2851bae6cbc1343b2c7843457c025d65b3",
+    "src/config/config.js": "8af55aeed01939c7607c966626d366ce8db299911d8fbeb3fbe7fc4cbf34d1fc",
+    "src/index.js": "df181142b04d59b5449c663154d3d271d5e687bdb70e450ff452e445da193806",
+    "src/observability/events.js": "4bc50cc67396d52558adde1aca26c752025898c613a78069dca270129db83f30",
+    "src/providers/chat-completions.js": "31783f6ce98c01a4a036ec6cdd15fa8324598f0503ce0368bd93ee9920b9a9dd",
+    "src/providers/chatgpt.js": "2fa70c96b520745aa8ddd485332dbc25c755abb156b8a638a7be44e58d15b2b6",
+    "src/providers/gemini.js": "eeee9d8603cbd3fc1a7a60927c9ea33a549e4426f9c40259185127d952c97045",
+    "src/providers/ollama.js": "74982ca477625c7d9f82dc9cda38876d5482a939b0ef5f3f842ec374f22f550f",
+    "src/providers/protocol.js": "d4a061c017c6df063e39b74b402ff534e3126a3f606aa248b78d0a99765b1bf5",
+    "src/providers/registry.js": "b060b30eba8dd26a049c0436cec075759e29de3dd8aacbe0f7ae12e8162405b4",
+    "src/routing/policy.js": "d4f7997eabe47b5d4a3041e4e77c453e2bd960e53780392104c692eebf7eafae",
+    "src/runtime/core.js": "5eaf11f88fb5656deedb2f0a8e2ec024e25e015e8675b72dc3d094fdda776a4b",
+    "src/runtime/execution.js": "99cfcdbc5a99bece3f3e3066efb710c89faa907ebe9d56e66cefb39b95ad6d71",
+    "src/runtime/orchestrator.js": "bb9208741b81e2ba09102ea382f345ccfb1087632424bcf04a10fff74206269e",
+    "src/skills/crc.js": "d037e88ec3032be6cffe5875a68897d71231713a71fce6fdf93bfde8a82fa5b4",
+    "src/skills/formats.js": "71ffbacc4421d77a80bab05abadc79d93656fff99145dbdffaba9431384e303e",
+    "src/skills/install.js": "b9e7fb46cb40a87beb342490fa512bfe90b3a3d2715963cd383e7f55eba5695d",
+    "src/skills/paths.js": "d41f00d9bbbfaccf1c6c95bffeea3031cb5afd7785a3149708fe7a4df634ca36",
+    "src/skills/process.js": "05584fb934a18e271e17c8f976d20ffdab813b21206fefe4bb8b0c3205597f36",
+    "src/skills/store.js": "aaae3a6222578c3a8508aa2cd95446c9637bd7f08c7df93d0fce39df0eca9746",
+    "src/tools/text-files.js": "b302cf1dedc49357769d78ead09992598753a5ad6f4c6c94b5bd5bb23d012232",
+    "test/events.test.js": "49259ae1ef9085a2ce9cfa26c1f35cf5b3eec67217d571afda6269970eaa46b2",
+    "test/gemini.test.js": "fbe217b1da03cf9b3f4f9807d3735b3372cb69e5541e7c0990887260087a356c",
+    "test/oauth.test.js": "d3c3b9f0efd4070458f2e8b8df5be4bc5a33b06f5727cf2bc912d699dab69893",
+    "test/orchestrator.test.js": "286bc373fa228b398f9e348cc570cf373d936ff8fd014432c38659b12dcd14a3",
+    "test/providers.test.js": "c2ddcfadfef9bfab37d8beb066debe6cd1aa639aeba2190e4284a4855d21a8f7",
+    "test/runtime.test.js": "df32a77ee83948625be8eb6e031167f42a609c2b2edfc95fb4b2a2f0f5f1d426",
+    "test/skills.test.js": "fd622109517f2ba5d6263f29c8163ad498bb575b1406001512fb5902f61a112b",
+    "test/text-files.test.js": "86452c1cb7eda2f41c6e579da0b24a3328df101d773d3cc4e92ad2f8cd633f72",
+    "package.json": "f9a74d86d07fc3f22e1c681e8b8e8ea494057830e6ade7062819a05186305585",
+    "package-lock.json": "b8abb5aecdaa5ea9bea1bfa43ab280ef6394db2841e9a5d5dee0c0e127b6d1d8",
+    "docs/proyecto/04-skills/CONCILIACION.md": "7c690a04727ff5710a1f23da5753602fa60b42312757feb703a78e49d223ab2f",
+    "docs/proyecto/04-skills/TAREAS.md": "031db7f8f8dfc7ac02326a0ebefcc71b9e1ce453d42962a7768a7f6651c6c7fc"
+  }
+}

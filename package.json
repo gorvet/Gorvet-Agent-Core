@@ -1,6 +1,6 @@
 {
   "name": "gorvet-agent-core",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "description": "Núcleo modular reutilizable para aplicaciones de agentes de IA",
@@ -21,12 +21,35 @@
     "chatgpt:logout": "node --env-file-if-exists=.env examples/chatgpt-auth.js logout",
     "gemini:models": "node --env-file-if-exists=.env examples/gemini-models.js",
     "orchestrator:demo": "node examples/orchestrated-files.js --demo",
-    "orchestrator:example": "node --env-file-if-exists=.env examples/orchestrated-files.js"
+    "orchestrator:example": "node --env-file-if-exists=.env examples/orchestrated-files.js",
+    "skills:install": "node scripts/skills.js install",
+    "skills:list": "node scripts/skills.js list",
+    "skills:demo": "node examples/skills-agent.js",
+    "mcp:demo": "node examples/mcp-agent.js",
+    "dev:gmail:login": "node examples/gmail/login.js",
+    "dev:gmail:demo": "node examples/gmail-agent.js",
+    "package:build": "node scripts/package.js",
+    "verify:package": "node scripts/verify-package.js"
   },
   "dependencies": {
     "@google/genai": "2.29.1",
     "@openai/agents": "0.20.0",
     "jose": "6.2.12",
+    "yaml": "2.9.1",
+    "yauzl": "3.4.0",
     "zod": "4.6.7"
-  }
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/sdk": "1.32.1",
+    "google-auth-library": "11.3.0"
+  },
+  "files": [
+    "src/",
+    "README.md",
+    "docs/USO.md",
+    "docs/ORQUESTACION.md",
+    "docs/SKILLS.md",
+    "docs/MCP.md",
+    "docs/REUTILIZACION.md"
+  ]
 }

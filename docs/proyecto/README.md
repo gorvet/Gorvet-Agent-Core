@@ -1,7 +1,7 @@
 # Gorvet Agent Core — etapas de implementación
 
 **Spec:** [ESPECIFICACION.md](ESPECIFICACION.md)
-**Código:** etapas 01–03 cerradas tras auditoría. API pública en src/index.js; Skills y MCP pendientes de conciliación detallada.
+**Código:** etapas 01–06 cerradas tras auditoría. Versión 0.2.0 instalable y verificada desde una app externa; API pública en src/index.js. Gmail opcional y fuera del cierre.
 
 ## Ciclo
 
@@ -13,11 +13,11 @@
 ## Ciclo activo
 
 **Objetivo:** definir un prototipo que ejecute herramientas y delegue trabajo con varios modelos.
-**Etapas:** 01–03 para el prototipo; 04 Skills y 05 MCP como ampliaciones aprobadas en orden, pendientes de conciliación detallada. OAuth pertenece a 02.
-**Por qué ahora:** 03 cerrada tras corregir selección explícita y completar demostración con ChatGPT OAuth; auditoría pasada 2 coincide.
+**Etapas:** 01–03 para el prototipo; 04 Skills y 05 MCP como ampliaciones cerradas tras auditoría. OAuth pertenece a 02.
+**Por qué ahora:** 04 cerrada; el usuario corrige el desvío de 05: consumir una integración existente sin trasladar configuración técnica al consumidor.
 **Criterio de éxito:** alcance y contratos acordados, seguidos de pruebas reproducibles y una demostración real.
-**Fuera de este ciclo:** Skills/MCP completos y Electron.
-**Siguiente paso:** conciliar el alcance detallado de 04 Skills antes de generar tareas o implementar. Skills y MCP siguen sin implementar. El commit inicial de 01 es a390fed; el punto de control siguiente reúne las etapas 02 y 03 auditadas.
+**Fuera de este ciclo:** Electron y modificaciones de correo.
+**Siguiente paso:** utilizar el core auditado en aplicaciones de desarrollo; cualquier ampliación se define por separado. Gmail es opcional. El commit inicial de 01 es a390fed; el punto de control siguiente reúne las etapas 02 y 03 auditadas.
 
 ## Estado del corte
 
@@ -25,9 +25,10 @@
 |---|---------|-----------|------------|--------------|--------|----------------|--------|-----------|
 | 01 | [01-agente-herramientas](01-agente-herramientas/CONCILIACION.md) | Agente Gemini que crea y lee texto de forma controlada | Ninguna | cerrada | cerrada | — | [TAREAS.md](01-agente-herramientas/TAREAS.md) | [coincide, pasada 2](01-agente-herramientas/AUDIT.md) |
 | 02 | [02-multiproveedor](02-multiproveedor/CONCILIACION.md) | Gemini/ChatGPT OAuth operativos; Groq/Ollama preparados | 01 | cerrada | cerrada | — | [TAREAS.md](02-multiproveedor/TAREAS.md) | [coincide, pasada 2](02-multiproveedor/AUDIT.md) |
-| 03 | [03-seleccion-delegacion](03-seleccion-delegacion/CONCILIACION.md) | Selección por tarea y dos subagentes en paralelo | 01, 02 | aprobada; ver archivo | auditando | delta 01 implementada; [detalle](03-seleccion-delegacion/TAREAS-delta-01.md)(03-seleccion-delegacion/TAREAS-delta-01.md) | [TAREAS.md](03-seleccion-delegacion/TAREAS.md) | [no coincide, pasada 1](03-seleccion-delegacion/AUDIT.md) |
-| 04 | [04-skills](04-skills/CONCILIACION.md) | Skills compatibles con Agent Skills | 03 | borrador-corte | borrador | por conciliar | — | — |
-| 05 | [05-mcp](05-mcp/CONCILIACION.md) | Herramientas MCP autorizadas | 03; después de 04 en el plan | borrador-corte | borrador | por conciliar | — | — |
+| 03 | [03-seleccion-delegacion](03-seleccion-delegacion/CONCILIACION.md) | Selección por tarea y dos subagentes en paralelo | 01, 02 | aprobada; ver archivo | cerrada | — | [TAREAS.md](03-seleccion-delegacion/TAREAS.md) | [coincide, pasada 2](03-seleccion-delegacion/AUDIT.md) |
+| 04 | [04-skills](04-skills/CONCILIACION.md) | Skills y complementos completos | 03 | cerrada | cerrada | — | [TAREAS.md](04-skills/TAREAS.md) | [coincide, pasada 2](04-skills/AUDIT.md) |
+| 05 | [05-mcp](05-mcp/CONCILIACION.md) | Herramientas MCP autorizadas | 03; después de 04 en el plan | aprobada; ver archivo | cerrada | — | [TAREAS.md](05-mcp/TAREAS.md) | [coincide, pasada 2](05-mcp/AUDIT.md) |
+| 06 | [06-reutilizacion](06-reutilizacion/CONCILIACION.md) | Core instalable y contexto por aplicación | 01–05 | aprobada; ver archivo | cerrada | — | [TAREAS.md](06-reutilizacion/TAREAS.md) | [coincide, pasada 1](06-reutilizacion/AUDIT.md) |
 
 Gemini se usa en 01 para comprobar un adaptador concreto. Ese orden de implementación no le concede prioridad en la política final.
 
@@ -44,7 +45,7 @@ Gemini se usa en 01 para comprobar un adaptador concreto. Ese orden de implement
 | §§4, 6, dos subagentes y paralelismo | 03 | Concurrencia | Ejecuciones y archivos compartidos | ambiental |
 | §9, OAuth y consumo del plan | 02 | Credenciales y elegibilidad | Autorización e inferencia oficiales | ambiental |
 | §10, Skills | 04; fuera del prototipo 01–03 | Seguridad y compatibilidad | Skills externos | sistema (propuesto) |
-| §10, MCP | 05; fuera del prototipo 01–03 | Proceso externo y permisos | Servidores MCP | sistema/ambiental por conciliar |
+| §10, MCP | 05; fuera del prototipo 01–03 | Proceso externo y permisos | Servidores MCP | sistema; revisión 3 auditada |
 | §10, Electron | Fuera del ciclo actual | Contexto futuro | Proceso principal | Por acordar |
 
 Cada etapa incluye pruebas y documentación. Una prueba real pendiente impide declarar satisfecho su criterio ambiental, aunque los tests con dobles pasen.
@@ -94,3 +95,45 @@ Auditoría pasada 2 coincide: selección explícita por agente/tarea conservada;
 ## Punto de control Git de etapas 02 y 03
 
 El usuario autorizó continuar con el commit tras el cierre de 03. Se guardan código, pruebas, documentación y evidencias de ambas etapas, junto con el roadmap existente. Escaneo privado previo sin coincidencias (03-seleccion-delegacion/EVIDENCIA/PRE-COMMIT-SNAPSHOT.json). .env, credenciales DPAPI, dependencias, logs y archivos de trabajo permanecen fuera del repositorio. El alcance detallado de Skills sigue sin aprobarse.
+
+## Cierre de etapa 04
+
+Pasada 1 detectó acceso cruzado mediante rutas de una Skill no asignada. Delta 01 implementada y pasada 2 coincide: colaboración entre Skills asignadas preservada; recursos comunes disponibles; destinos ajenos denegados también por alias. Suite fresca: 82 aprobadas y 1 omitida. Continúa 05 MCP; modelos pequeños y ejecutores mecánicos siguen siendo ideas, sin implementación añadida.
+
+## Avance de etapa 05 — 2026-10-15
+
+Integración MCP mediante SDK público, stdio/Streamable HTTP, herramientas por aplicación/agente/tarea, cancelación y cierre verificados. Servidor Gmail de consulta y ejemplo OAuth preparados. Etapa bloqueada para T4: el conector Gmail del chat requiere reautenticación; el ejemplo del core requiere un cliente OAuth de escritorio y consentimiento propios. Evidencia en [VERIFICACION.md](05-mcp/VERIFICACION.md). Sin consulta real de correo ni auditoría de cierre.
+
+
+Actualización 05: conector Gmail del chat recuperado; perfil, búsqueda de tres identificadores y lectura de un mensaje completados. Sigue pendiente autorizar y probar Gmail desde el servidor MCP de la aplicación local.
+
+
+## Corrección de rumbo 05 — 2026-10-15
+
+Revisión 2 aprobada: el consumidor conecta y autoriza; el desarrollador prepara la integración. El laboratorio Gmail propio no es una condición para usar el producto. Base MCP implementada y probada; falta integrar y validar un servicio de correo existente desde el core y auditar. Las notas históricas sobre habilitar Gmail API se refieren exclusivamente al laboratorio.
+
+
+Prioridad vigente: core reutilizable para aplicaciones propias y de otros desarrolladores. Sin proveedor adicional contratado ni desarrollo de una app pública de correo en este ciclo.
+
+
+## Auditoría 05, pasada 1 — 2026-10-15
+
+No coincide: base stdio/HTTP y ciclo de vida verificados, suite fresca con 92 aprobadas y una omitida. Sonda independiente detecta que el token Bearer aislado de una cabecera configurada puede quedar visible en registros. Delta 01 pendiente; no se reparó implementación durante la auditoría. T4 de correo permanece pendiente y no se amplía a un producto distribuido. Véase 05-mcp/AUDIT.md.
+
+
+Revisión 3 de 05: el usuario retira Gmail del requisito de cierre porque no todas las apps lo usarán. T4 genérica verificada; queda corregir H-01 y reauditar. Se preservan la lista anterior y la pasada 1.
+
+
+## Cierre de etapa 05 — 2026-10-15
+
+Pasada 2 coincide contra revisión 3: token Bearer aislado saneado, cabeceras completas y entorno protegidos, JSONL y callbacks verificados. Suite de auditoría: 94 pruebas, 93 aprobadas, una omitida; seis sondas independientes true; demo MCP completada. Delta 01 cerrada y evidencia fallida preservada. Gmail es opcional; no se contrató un proveedor ni se agregó una interfaz comercial. No hay commit nuevo.
+
+
+## Ciclo activo 06 — 2026-10-15
+
+El usuario aprueba implementar paquete versionado, aislamiento de aplicaciones, diagnóstico inicial y ejemplo independiente. Por qué ahora: verificar reutilización por otros proyectos. Claude, Gmail y Confías quedan fuera.
+
+
+## Cierre de etapa 06 — 2026-10-15
+
+Paquete 0.2.0 instalable, contexto explícito por aplicación, sesiones cifradas por namespace y diagnóstico inicial. Instalación real en proyecto temporal externo sin dependencias de desarrollo; app importando por nombre y ejecutando Runner/herramientas completada. Auditoría coincide: 98 pruebas aprobadas, una omitida; cuatro sondas independientes true. Tarball en dist, fuera de Git. No se ha publicado ni creado un commit nuevo. Claude, Gmail y Confías siguen fuera de esta entrega.

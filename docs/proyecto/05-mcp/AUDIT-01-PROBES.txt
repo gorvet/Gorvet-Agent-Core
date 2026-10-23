@@ -1,0 +1,20 @@
+{"timestamp":"2026-10-15T17:22:46.056Z","probes":{"configuredSecretsRedacted":false,"concurrentConnect":true,"disconnectedNoSuccess":true,"reconnectExistingAgent":true,"httpServerStopped":true,"closeTwice":true}}
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: El token Bearer sin prefijo debe quedar redactado.
+
+false !== true
+
+    at file:///D:/work/Gorvet%20Agent%20Core/docs/proyecto/05-mcp/audit-01-probes.mjs:60:8 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.19.0
+Assertion failed: !(handle->flags & UV_HANDLE_CLOSING), file src\win\async.c, line 94

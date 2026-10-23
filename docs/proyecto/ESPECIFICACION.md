@@ -1,7 +1,7 @@
 # Especificación de Gorvet Agent Core
 
 **Fecha:** 2026-10-14
-**Estado:** etapas 01–03 cerradas tras auditoría. Selección explícita corregida y demostración ambiental completada; pasada 2 de 03 coincide. Skills y MCP siguen en borrador, pendientes de conciliación detallada.
+**Estado:** etapas 01–03 cerradas tras auditoría. Selección explícita corregida y demostración ambiental completada; pasada 2 de 03 coincide. Etapa 04 Skills/complementos cerrada tras auditoría pasada 2. MCP en conciliación en 05.
 
 ## 1. Propósito
 
@@ -100,7 +100,7 @@ Ejemplo: el coordinador selecciona un modelo apto para planificar; dos subagente
 
 Herramientas de prueba: crear y leer texto UTF-8 bajo una raíz configurable. Propuesta: creación sin sobrescritura por defecto, tamaño limitado, rechazo de rutas absolutas externas, escapes mediante `..`, enlaces simbólicos y junctions que permitan salir de la raíz. Verificación explícita de casos de Windows. La política de archivos no se presentará como un sandbox del sistema operativo frente a procesos externos que modifiquen simultáneamente el directorio.
 
-No habrá shell genérico, ejecución de código generado ni acceso irrestricto al sistema de archivos.
+No habrá shell genérico, ejecución de código generado ni acceso irrestricto al sistema de archivos. Excepción aprobada en 04: scripts incluidos en Skills mediante intérpretes configurados y autorizados por aplicación, con cancelación y límites. No constituye un sandbox del proceso.
 
 Dos subtareas sin dependencia y con archivos distintos pueden ejecutarse en paralelo. Los límites son configurables por aplicación; los valores iniciales y el ejemplo usarán dos ejecuciones paralelas y un nivel de delegación. La configuración debe ser finita y validada, y el modelo no puede ampliarla mediante instrucciones. Operaciones sobre el mismo recurso se serializan o rechazan. Cada ejecución tendrá límites de turnos, tiempo y profundidad de delegación; se verificará la propagación de cancelación hasta el transporte cuando sea posible.
 
@@ -153,6 +153,10 @@ Se acuerdan uso personal local y almacenamiento protegido en Windows fuera del r
 
 **Ampliaciones con orden aprobado:** 04 Skills compatibles con Agent Skills y 05 herramientas MCP. Su alcance detallado se conciliará antes de implementar; siguen fuera del prototipo 01–03. Electron queda sin etapa asignada.
 
+**Incorporación local de Skills (04):** cargar desde carpeta o instalar un ZIP con un Skill o complemento completo: instrucciones, scripts, ejemplos, plantillas, imágenes y demás recursos. El usuario sustituye la exclusión inicial de scripts y autoriza implementar mediante APIs públicas del SDK, con permisos e intérpretes por aplicación. MCP activo sigue en 05 y no se desarrolla interfaz gráfica.
+
+**Formatos de Skills y complementos (04):** adoptar Agent Skills y el formato portable Agent Plugins 1.0.0, sin definir un formato propio. Este último usa plugin.json en la raíz y skills/ para las Skills agrupadas. Los paquetes compatibles se usan directamente, sin conversiones ni versiones específicas para Gorvet. No se solicita copiar los complementos instalados en Codex; la ejecución de cada capacidad depende de las herramientas y permisos disponibles en la aplicación.
+
 ## 11. Documentación oficial consultada
 
 Consulta: 2026-10-14. La compatibilidad documental no equivale a una prueba de ejecución real.
@@ -184,3 +188,21 @@ Consulta: 2026-10-14. La compatibilidad documental no equivale a una prueba de e
 - 2026-10-14 — Conciliación de 02 cerrada: selección explícita por agente/tarea, Gemini Free y ChatGPT OAuth con pruebas reales; cuentas Plus y Free según permisos efectivos; una cuenta activa y sesión protegida local. Groq/Ollama se implementarán desactivados y con pruebas simuladas, sin validación real prometida. Orquestador y rotación automática siguen en 03; OAuth se absorbe desde el borrador de 04.
 
 - 2026-10-14 — El usuario aprueba el orden 04 Skills y 05 MCP después de 03. Se documentan borradores, sin dar por aprobadas funciones o criterios detallados de esas ampliaciones.
+
+
+## Corrección de experiencia de conexión — 2026-10-15
+
+El usuario confirma que el consumidor de una aplicación no debe crear servidores MCP, proyectos Google Cloud ni clientes OAuth. La aplicación o el proveedor prepara la integración. La experiencia requerida es conectar, consentir en el proveedor y volver a la aplicación con un estado claro. Se prioriza consumir un servicio MCP existente; el servidor Gmail propio es solo un laboratorio opcional del desarrollador y deja de ser la ruta de validación del producto. Esta aclaración no declara implementada una interfaz ni concede al core acceso a las conexiones privadas de Codex.
+
+
+## Alcance básico aprobado — 2026-10-15
+
+El usuario prioriza un core reutilizable para sus aplicaciones y para otros desarrolladores. Cada desarrollador conserva su configuración y sus credenciales externas al repositorio. No se contratan intermediarios ni se construye ahora una experiencia comercial de Gmail para usuarios finales. Distribución pública, verificación OAuth de producto y pantallas comerciales quedan aplazadas.
+
+El siguiente trabajo es verificar y auditar la base MCP del core. La conexión Gmail permanece como prueba de integración de desarrollo pendiente, no como justificación para añadir una plataforma externa o una aplicación distribuida. No se declaran satisfechas comprobaciones externas que aún no se han ejecutado. Cualquier cambio en el criterio de cierre debe documentarse antes de auditar; los resultados históricos se conservan.
+
+
+2026-10-15 — El usuario confirma que Gmail es opcional: no todas las apps lo usarán. El cierre del core MCP exige pruebas genéricas, no una integración de correo. Los proveedores se incorporan por aplicación.
+
+
+2026-10-15 — Etapa 06 aprobada: paquete instalable versionado, contexto y sesiones por app, diagnóstico inicial y ejemplo consumidor externo. Se excluyen integraciones Claude/Gmail/Confías, interfaz comercial y publicación en npm.

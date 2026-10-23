@@ -1,0 +1,14 @@
+{
+  "src/mcp/registry.js": "75c6b3d7e64a0084a2903e6a0b30315b9c230b107389b7fba3e6b4831620f1e8",
+  "src/runtime/core.js": "9ceed1f4614337fe0c79afe7af8234092dee932aedb9b8db7bfc2cb1679e3bf9",
+  "src/config/config.js": "debfd14ad4f9889a62a8b4119135df9ea4a9b52908fd12d7f87953807f023911",
+  "test/mcp.test.js": "01b4e728a7f7678156742a103071f994cb2a781bbdb52285279a7c27a0ed6a8a",
+  "test/gmail-mcp.test.js": "fc2067a7bb96caae9feeda18a355ebf5d153a9e3ee15b3b8f6c90ec85559717c",
+  "examples/gmail/auth.js": "5b07f5e71a3383b83625bb0c04db7e282f909f5834ce80de2b45b08bee9e7759",
+  "examples/gmail/client.js": "670220f4d57be73e5b29ab3da3c868e9693d6319d4a01cb988f4dfd4ad11f0a7",
+  "examples/gmail/server.js": "c8dbf97602428299ec14f065791e7c98f317861c9fd9ef5928f4aba9d2e4295f",
+  "examples/gmail/login.js": "50dfc94ecdc6dd6332490ae0114b9e40db96a7032297cf56e13cd93eb30e40a9",
+  "examples/gmail-agent.js": "4e292d72ea4c6ed00687976d4a2efbe85ab156f12c772c2f01549ea43398039b",
+  "package.json": "7bee7e7ed3f59afe5dfcdc50429ea04942b4dbb012fcc4a72b2edf049bdc7234",
+  "package-lock.json": "6fbeef3f5d409a8ee69a4547824720958bc314eb486dae63c37fa6bd898c0be9"
+}

@@ -1,5 +1,7 @@
 # Uso de Gorvet Agent Core
 
+Para instalar un tarball en otra aplicación y separar sus datos y sesiones, consulta [Reutilización del core](REUTILIZACION.md).
+
 La selección automática, delegación, presupuestos y recuperación de conexión de 03 se describen en [Orquestación](ORQUESTACION.md). Las llamadas directas de esta guía conservan el comportamiento de 01/02, sin reintentos automáticos.
 
 ## Preparación

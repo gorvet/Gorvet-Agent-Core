@@ -1,0 +1,1 @@
+{"timestamp":"2026-10-15T18:33:22.837Z","probes":{"linkedLogNoSideEffects":true,"missingSourceNoSideEffects":true,"diagnosticNoInferenceOrPrivateValues":true,"copiedCiphertextWrongAppRejected":true}}

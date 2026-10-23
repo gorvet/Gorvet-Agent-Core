@@ -2,12 +2,17 @@
 
 Núcleo modular para construir aplicaciones de agentes de IA con Node.js y OpenAI Agents SDK. Las aplicaciones definen instrucciones, herramientas y políticas; el núcleo ejecuta tareas y coordina agentes con distintos proveedores de modelos.
 
-**Estado:** etapas 01–03 cerradas tras auditoría: agentes con herramientas, Gemini/ChatGPT OAuth, selección por rigor/economía y delegación individual, paralela o encadenada. Demostración real de dos archivos y síntesis completada con seis llamadas; selección explícita por agente/tarea verificada. Skills y MCP pendientes de conciliación detallada. Groq/Ollama siguen preparados y desactivados; su validación remota está pendiente.
+Versión 0.2.0: tarball instalable, contexto por aplicación, sesiones separadas y diagnóstico inicial. Ver [Reutilización](docs/REUTILIZACION.md).
+
+**Estado:** etapas 01–03 cerradas tras auditoría: agentes con herramientas, Gemini/ChatGPT OAuth, selección por rigor/economía y delegación individual, paralela o encadenada. Demostración real de dos archivos y síntesis completada con seis llamadas; selección explícita por agente/tarea verificada. Skills y complementos completos de 04 cerrados tras auditoría: carpetas/ZIP, recursos, scripts y colaboración autorizada mediante el SDK. MCP genérico de 05 cerrado tras auditoría: stdio/HTTP, permisos, cancelación y saneamiento de secretos. Gmail es opcional y no condiciona el uso del core. La configuración de servicios corresponde al desarrollador. Groq/Ollama siguen preparados y desactivados; su validación remota está pendiente.
 
 - [Especificación y arquitectura](docs/proyecto/ESPECIFICACION.md)
 - [Etapas de desarrollo](docs/proyecto/README.md)
 - [Instalación, demo y uso del núcleo](docs/USO.md)
 - [Orquestación, modelos y límites](docs/ORQUESTACION.md)
+- [Skills y complementos: instalación y uso](docs/SKILLS.md)
+- [MCP y estado de las conexiones](docs/MCP.md)
+- [Instalación en otras apps, contextos y sesiones](docs/REUTILIZACION.md)
 
 Utiliza JavaScript con ES modules y JSDoc, aprobado en la conciliación de 01. Node.js debe ser 22 o superior; el runtime comprobado dispone de Node.js 24.19.0.
 

@@ -1,0 +1,9 @@
+{
+  "src/mcp/registry.js": "b959849d440139f395b6265cd20212d64745f7738182aad4cd28ee1c3c75c89e",
+  "src/runtime/core.js": "9ceed1f4614337fe0c79afe7af8234092dee932aedb9b8db7bfc2cb1679e3bf9",
+  "src/config/config.js": "debfd14ad4f9889a62a8b4119135df9ea4a9b52908fd12d7f87953807f023911",
+  "src/observability/events.js": "4bc50cc67396d52558adde1aca26c752025898c613a78069dca270129db83f30",
+  "test/mcp.test.js": "0b7e45950d2a5c93649eed520f372f4608ef3556ef6a929d940fb539651cbeba",
+  "docs/proyecto/05-mcp/TAREAS.md": "fd8fef0ebbab4d901debb2618acd95470b82e7b6e4f686fd27b4b385dfe53616",
+  "docs/proyecto/05-mcp/CONCILIACION.md": "aa49b90d8fd7c1f8db205375f7a13f066c2d52e0b3a5eac4eb2d9721a8a163ad"
+}

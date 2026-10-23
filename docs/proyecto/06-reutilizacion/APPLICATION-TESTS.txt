@@ -1,0 +1,13 @@
+✔ diagnóstico acumula campos inválidos sin inferencia ni exponer valores privados (3.6153ms)
+✔ contexto rechaza configuración antes de crear el namespace (35.0042ms)
+✔ dos aplicaciones mantienen modelos, archivos, Skills y registros separados (261.0238ms)
+✔ sesiones cifradas se separan por aplicación y conexión y persisten al reiniciar (2776.5775ms)
+✔ identificadores y junctions no permiten mezclar namespaces (9.5855ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4814.8684

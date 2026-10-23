@@ -5,3 +5,6 @@ export { createOllamaProvider } from './providers/ollama.js';
 export { createChatGPTProvider } from './providers/chatgpt.js';
 export { createChatGPTAuth } from './auth/chatgpt-auth.js';
 export { createOrchestrator } from './runtime/orchestrator.js';
+export { createSkillStore } from './skills/store.js';
+export { createApplicationContext } from './application/context.js';
+export { diagnoseCoreConfig } from './config/diagnostics.js';

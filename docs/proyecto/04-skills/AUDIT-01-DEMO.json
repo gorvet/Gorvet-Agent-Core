@@ -1,0 +1,10 @@
+{
+  "status": "completed",
+  "output": "Complemento instalado, Skill activada y script ejecutado con sus recursos.",
+  "script": {
+    "exitCode": 0,
+    "signal": null,
+    "stdout": "{\"text\":\"Recurso de ejemplo de Gorvet.\",\"imageBytes\":237,\"imageSha256\":\"78315c47fea79e4e989e6a66f3ca1c17e5c9ae26fd0417fcebb990676ab45772\",\"output\":\"C:\\\\Users\\\\Juank de Gorvet\\\\AppData\\\\Local\\\\Temp\\\\gorvet-skills-demo-BPSnLn\\\\packages\\\\data\\\\plugin-recursos-demo\\\\resultado.json\"}\n",
+    "stderr": ""
+  }
+}

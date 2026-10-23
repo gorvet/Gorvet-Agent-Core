@@ -1,0 +1,28 @@
+✖ MCP redacta tokens Bearer completos y aislados también en JSONL (59.9136ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 20322.8311
+
+✖ failing tests:
+
+test at test\mcp.test.js:29:1
+✖ MCP redacta tokens Bearer completos y aislados también en JSONL (59.9136ms)
+  AssertionError [ERR_ASSERTION]: The input was expected to not match the regular expression /primary-private-token|proxy-private-token|private-env-value/. Input:
+  
+  '{"timestamp":"2026-10-15T17:31:20.396Z","type":"test.redaction","text":"[redactado] primary-private-token proxy-private-token [redactado]","ordinary":"contenido ordinario"}\n'
+  
+      at TestContext.<anonymous> (file:///D:/work/Gorvet%20Agent%20Core/test/mcp.test.js:41:65)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '{"timestamp":"2026-10-15T17:31:20.396Z","type":"test.redaction","text":"[redactado] primary-private-token proxy-private-token [redactado]","ordinary":"contenido ordinario"}\n',
+    expected: /primary-private-token|proxy-private-token|private-env-value/,
+    operator: 'doesNotMatch',
+    diff: 'simple'
+  }
